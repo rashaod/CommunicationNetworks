@@ -11,3 +11,36 @@ args = p.parse_args()
 out = f"data/{args.qdisc}_L{args.limit}_r{args.run}"
 os.makedirs(out, exist_ok=True)
 print("Saving to", out)
+
+def save(name, text):
+	with open(f"{out}/{name}", "w") as f:
+		f.write(text)
+
+net = build_net()
+net.start()
+try:
+	disable_offloads(net)
+	save("tc_before.txt", set_queue(net["r1"],args.qdisc, args.limit))
+	hBulk, hProbe, hDst = net["hBulk"], net["hProbe"], net["hDst"]
+	
+	hDst.cmd("iperf3 -s -p 5201 -D")
+	hDst.cmd("iperf3 -s -p 5202 -D")
+	time.sleep(5)
+	
+	ping_file = open(f"{out}/ping.txt", "w")
+	ping = hProbe.popen("ping -i 0.2 -D 10.0.2.1", stdout=ping_file)
+	time.sleep(5)
+	
+	iperf_file = open(f"{out}/iperf3.json", "w")
+	bulk = hBulk.popen("iperf3 -c 10.0.2.1 -p 5201 -t 30 -J" , stdout=iperf_file)
+	bulk.wait()
+	time.sleep(5)
+	
+	ping.terminate()
+	ping_file.close()
+	iperf_file.close()
+	save("tc_after.txt", net["r1"].cmd("tc -s qdisc show dev r1-eth1"))
+finally:
+	hDst.cmd("pkill iperf3")
+	net.stop()
+print("Done")
