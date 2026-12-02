@@ -1,0 +1,21 @@
+# 2. Background and related work (draft — Layan)
+
+**Bufferbloat.** A router buffers packets when they arrive faster than its output link can send them. Buffers are needed to absorb short bursts, but memory is cheap, so many devices ship with very large ones [3]. TCP congestion control that reacts to loss keeps increasing its window until a packet is dropped, so a single bulk flow will fill whatever buffer sits in front of the bottleneck. The result is a standing queue: the link stays fully used, but every packet, including those of an unrelated interactive flow, waits behind it. Gettys and Nichols named this effect bufferbloat [3]. For a FIFO queue the worst case is easy to estimate: a full queue of *L* packets of 1500 bytes on a 10 Mbps link adds L × 1.2 ms, so 20 packets add about 24 ms and 500 packets add about 600 ms.
+
+**CoDel.** Nichols and Jacobson [1] argue that queue length in bytes or packets is the wrong signal, because the same length means different delays at different link rates. CoDel instead timestamps each packet on arrival and measures its *sojourn time*, the time it spent in the queue. It separates a "good queue", a burst that drains within about one round trip, from a "bad queue" that never drains. If the minimum sojourn time stays above a *target* (5 ms by default) for a whole *interval* (100 ms by default), CoDel starts dropping packets at the head of the queue. While the delay stays high it drops more often, with the spacing shrinking as interval/√count, which makes a TCP sender halve its window step by step until the standing queue is gone. Because it works on time and not on size, CoDel needs no tuning for the link rate. It was later published as RFC 8289 [4].
+
+**FQ-CoDel.** RFC 8290 [2] combines CoDel with flow queueing. Packets are hashed on their 5-tuple into one of many queues (1024 by default), and a deficit round-robin scheduler serves the queues in turn, one quantum (about one MTU) each. A queue that was empty and receives a packet goes to a "new flows" list that is served before the "old flows" list. A sparse flow such as our ping probe, or a 100 KB short flow at its start, therefore rarely waits behind the bulk download. CoDel runs separately on every queue, so the bulk flow's own queue is kept near the 5 ms target. FQ-CoDel also has a global `limit` on the total number of packets held; when it is reached, packets are dropped from the largest queue. This limit is the parameter we vary.
+
+**How the two sources shape our study.** From [1] we take the hypothesis that a FIFO's delay grows with its size while throughput hardly changes, and the choice of RTT percentiles (median and p95) rather than averages, since a standing queue shows up in every sample. From [2] we take the exact mechanism and parameters we test: the `limit` value, and the expectation that FQ-CoDel's delay should stay low and nearly flat across limits because CoDel drops long before the limit is reached. Two predictions follow that our results can confirm or contradict: (a) FIFO RTT should rise roughly linearly with the limit, close to L × 1.2 ms; (b) FQ-CoDel RTT and short-flow FCT should stay close to the unloaded baseline at every limit, with goodput near 10 Mbps. At very small limits (20 packets) both disciplines may lose goodput, because TCP cannot keep the link full with so little buffer.
+
+## References
+
+[1] K. Nichols and V. Jacobson, "Controlling queue delay," *ACM Queue*, vol. 10, no. 5, pp. 20–34, May 2012, doi: 10.1145/2208917.2209336.
+
+[2] T. Høiland-Jørgensen, P. McKenney, D. Taht, J. Gettys, and E. Dumazet, "The Flow Queue CoDel packet scheduler and active queue management algorithm," RFC 8290, IETF, Jan. 2018. Available: https://www.rfc-editor.org/rfc/rfc8290
+
+[3] J. Gettys and K. Nichols, "Bufferbloat: Dark buffers in the Internet," *ACM Queue*, vol. 9, no. 11, Nov. 2011, doi: 10.1145/2063166.2071893.
+
+[4] K. Nichols, V. Jacobson, A. McGregor, and J. Iyengar, "Controlled Delay active queue management," RFC 8289, IETF, Jan. 2018. Available: https://www.rfc-editor.org/rfc/rfc8289
+
+[5] B. Lantz, B. Heller, and N. McKeown, "A network in a laptop: Rapid prototyping for software-defined networks," in *Proc. ACM HotNets*, 2010.
