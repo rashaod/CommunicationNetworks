@@ -1,0 +1,1 @@
+{"qdisc": "fifo", "limit": 200, "repeat": 3, "loaded": true, "rate": "10mbit", "cc": "cubic", "duration_s": 30, "env": "netns_bench"}
