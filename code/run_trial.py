@@ -33,7 +33,14 @@ try:
 	
 	iperf_file = open(f"{out}/iperf3.json", "w")
 	bulk = hBulk.popen("iperf3 -c 10.0.2.1 -p 5201 -t 30 -J" , stdout=iperf_file)
-	bulk.wait()
+	sf = open(f"{out}/short_flows.csv" , "w")
+	sf.write("t_start,duration_S\n")
+	while bulk.poll() is None:
+		t0 = time.time()
+		hProbe.cmd("iperf3 -c 10.0.2.1 -p 5202 -n 100k")
+		sf.write(f"{t0:.3f},{time.time()-t0:.3f}\n")
+		time.sleep(2)
+	sf.close() 
 	time.sleep(5)
 	
 	ping.terminate()
