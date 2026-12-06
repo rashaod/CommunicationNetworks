@@ -11,8 +11,8 @@ deviation across the repeated trials, and draws one line per queue type:
   goodput_vs_limit.png  bulk TCP goodput vs queue limit
   summary.csv           the numbers behind the plots
 
-Usage:
-  python3 plot_results.py data/results/trials.csv -o data/results/plots
+Usage (repo root):
+  python3 code/analysis/plot_results.py results/trials.csv -o results/plots
 """
 
 import argparse
@@ -25,12 +25,15 @@ import matplotlib.ticker  # noqa: F401
 import pandas as pd
 
 STYLE = {"fifo": dict(label="FIFO / DropTail (pfifo)", color="#d1495b", marker="o"),
+         "codel": dict(label="CoDel", color="#edae49", marker="^"),
+         "pie": dict(label="PIE", color="#66a182", marker="D"),
          "fq_codel": dict(label="FQ-CoDel", color="#00798c", marker="s")}
 
 METRICS = ["rtt_median_ms", "rtt_p95_ms", "rtt_inflation_ms", "ping_loss_pct",
            "fct_median_ms", "fct_p95_ms", "fct_failed",
            "goodput_mbps", "goodput_steady_mbps", "tcp_retransmits",
-           "qdisc_dropped", "qdisc_drop_pct"]
+           "qdisc_dropped", "qdisc_drop_pct", "rtt_idle_median_ms",
+           "q_backlog_mean_pkts", "q_backlog_max_pkts", "q_sojourn_est_ms", "q_drops"]
 
 
 def summarize(df):
@@ -42,8 +45,13 @@ def summarize(df):
     return s.reset_index()
 
 
-def baseline_value(df, col):
+def baseline_value(df, col, fallback=None):
+    """Median of the baseline (no-download) trials; if there are none, the
+    median of `fallback` (e.g. rtt_idle_median_ms: run_trial.py pings 5 s
+    before the download starts in every trial)."""
     b = df.loc[df["qdisc"] == "baseline", col].dropna() if col in df else pd.Series(dtype=float)
+    if not len(b) and fallback and fallback in df:
+        b = df[fallback].dropna()
     return float(b.median()) if len(b) else None
 
 
@@ -84,7 +92,7 @@ def main(argv=None):
     # RTT
     fig, axes = plt.subplots(1, 2, figsize=(11, 4.2))
     line_plot(axes[0], summ, "rtt_median_ms", "RTT (ms)", "Median RTT of the probe flow",
-              baseline_value(df, "rtt_median_ms"))
+              baseline_value(df, "rtt_median_ms", "rtt_idle_median_ms"))
     line_plot(axes[1], summ, "rtt_p95_ms", "RTT (ms)", "95th-percentile RTT",
               baseline_value(df, "rtt_p95_ms"))
     fig.suptitle(f"Ping RTT under a concurrent bulk download, 10 Mbps bottleneck ({note})", fontsize=10)

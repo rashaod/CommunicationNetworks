@@ -1,26 +1,31 @@
 #!/usr/bin/env bash
-# netns_bench.sh - small Linux-namespace copy of our topology, used to TEST the
-# parser and plotting scripts on real logs before the Mininet scripts are ready.
+# netns_bench.sh - small Linux-namespace copy of our topology (network.py), used
+# to TEST the parser and plotting scripts on real logs without Mininet.
 #
 #   hBulk  ─┐
-#           s1 ── r1 ──(10 Mbps HTB + pfifo|fq_codel, limit N)── hDst
+#           s1 ── r1 ──(10 Mbps HTB + pfifo|codel|fq_codel, limit N)── hDst
 #   hProbe ─┘
 #
 # Each host is a network namespace, s1 is a Linux bridge, links are veth pairs.
 # This is the same structure Mininet builds internally.
 #
-# One trial (same procedure as the proposal):
-#   * ping hProbe -> hDst every 0.2 s
-#   * hDst downloads a 100 KB file from hProbe every 1 s (short flows, FCT)
-#   * 30 s iperf3 TCP bulk transfer hBulk -> hDst
-#   * tc -s qdisc on r1's bottleneck interface before / after
+# One trial follows code/run_trial.py and writes the same files:
+#   * tc_before.txt, then ping -i 0.2 -D hProbe -> hDst      (ping.txt)
+#   * 5 s idle, then 30 s iperf3 -p 5201 -J hBulk -> hDst    (iperf3.json)
+#     and short flows with short_flows.py: hDst downloads 100 KB from hProbe
+#     every 1 s on a new connection                          (fct.csv)
+#   * 5 s idle, stop ping, tc_after.txt
 #
-# Usage (root):  netns_bench.sh <outdir> <fifo|fq_codel|baseline> <limit> <rep> [duration]
+# Usage (root, from the repo root):
+#   tests/netns_bench.sh <outdir> <fifo|codel|fq_codel|baseline> <limit> <rep> [duration]
+# Folder name like run_trial.py: <outdir>/<qdisc>_L<limit>_r<rep>  (baseline_r<rep>)
 set -u
 OUT=$1; Q=$2; LIMIT=$3; REP=$4; DUR=${5:-30}
 RATE=10mbit
 CC=cubic
-NAME="${Q}_limit${LIMIT}_rep${REP}"; [ "$Q" = baseline ] && NAME="baseline_rep${REP}"
+IDLE=5                                   # seconds of ping before / after the load
+SF="$(cd "$(dirname "$0")/.." && pwd)/short_flows.py"
+NAME="${Q}_L${LIMIT}_r${REP}"; [ "$Q" = baseline ] && NAME="baseline_r${REP}"
 D="$OUT/$NAME"; mkdir -p "$D"
 
 NS="hBulk hProbe r1 hDst s1"
@@ -59,51 +64,39 @@ for n in hBulk hProbe r1 hDst; do
   done
 done
 
-# Bottleneck: r1 -> hDst
-if true; then   # baseline keeps the same 10 Mbps shaping, just no bulk flow
-  x r1 tc qdisc add dev eth1 root handle 1: htb default 10
-  x r1 tc class add dev eth1 parent 1: classid 1:10 htb rate $RATE ceil $RATE
-  LEAF=pfifo; [ "$Q" = fq_codel ] && LEAF=fq_codel
-  x r1 tc qdisc add dev eth1 parent 1:10 handle 10: $LEAF limit $LIMIT \
-    || { echo "ERROR: kernel has no '$LEAF' qdisc here"; cleanup; rm -rf "$D"; exit 2; }
-fi
+# same TCP congestion control in every host (per-namespace sysctl)
+for n in hBulk hProbe hDst; do x $n sysctl -qw net.ipv4.tcp_congestion_control=$CC; done
 
-# short-flow file server on hProbe
-SRV=$(mktemp -d); head -c 102400 /dev/urandom > "$SRV/100KB.bin"
-x hProbe python3 "$(dirname "$0")/fileserver.py" 10.0.1.2 8000 "$SRV" $CC >/dev/null 2>&1 &
-x hDst iperf3 -s -D >/dev/null 2>&1
+# Bottleneck: r1 -> hDst, same commands as set_queue() in network.py
+# (baseline keeps the same 10 Mbps shaping, just no bulk flow)
+x r1 tc qdisc add dev eth1 root handle 1: htb default 10
+x r1 tc class add dev eth1 parent 1: classid 1:10 htb rate $RATE ceil $RATE
+case "$Q" in fq_codel|codel|pie) LEAF=$Q ;; *) LEAF=pfifo ;; esac
+x r1 tc qdisc add dev eth1 parent 1:10 handle 10: $LEAF limit $LIMIT   || { echo "ERROR: kernel has no '$LEAF' qdisc here"; cleanup; rm -rf "$D"; exit 2; }
+
+# servers: short-flow file server on hProbe, iperf3 on hDst
+SRV=$(mktemp -d)
+x hProbe python3 "$SF" server --size-kb 100 --dir "$SRV" >/dev/null 2>&1 &
+x hDst iperf3 -s -p 5201 -D >/dev/null 2>&1
 for k in $(seq 50); do x hDst curl -s -o /dev/null -m 1 http://10.0.1.2:8000/ && break; sleep 0.2; done
 x hProbe ping -c 3 -W 1 10.0.2.1 >/dev/null || { echo "topology broken"; cleanup; exit 1; }
 
 x r1 tc -s qdisc show dev eth1 > "$D/tc_before.txt"
 echo "{\"qdisc\": \"$Q\", \"limit\": $LIMIT, \"repeat\": $REP, \"loaded\": $([ $Q = baseline ] && echo false || echo true), \"rate\": \"$RATE\", \"cc\": \"$CC\", \"duration_s\": $DUR, \"env\": \"netns_bench\"}" > "$D/meta.json"
 
-x hProbe ping -i 0.2 -c $((DUR*5)) 10.0.2.1 > "$D/ping.txt" 2>&1 &
+x hProbe ping -i 0.2 -D 10.0.2.1 > "$D/ping.txt" 2>&1 &
 PING=$!
-(
-  # one short flow every 1 s, each in its own background job (flows may overlap
-  # when an FCT is longer than 1 s), so all flows start while the bulk flow runs
-  echo "start_s,fct_s,status"
-  T0=$(date +%s.%N)
-  for k in $(seq 0 $((DUR-1))); do
-    (
-      t=$(echo "$(date +%s.%N) - $T0" | bc)
-      r=$(x hDst curl -s -o /dev/null -m 15 -w '%{time_total} %{http_code}' http://10.0.1.2:8000/100KB.bin)
-      set -- $r
-      st=ok; [ "${2:-000}" = 200 ] || st=fail
-      echo "$t,$1,$st"
-    ) &
-    sleep $(echo "$T0 + $k + 1 - $(date +%s.%N)" | bc | awk '{print ($1>0)?$1:0}')
-  done
-  wait
-) > "$D/fct.csv" &
+sleep $IDLE
+x hDst python3 "$SF" client --server 10.0.1.2 --duration $DUR --interval 1   --out "$D/fct.csv" >/dev/null 2>&1 &
 FCT=$!
 if [ "$Q" != baseline ]; then
-  x hBulk iperf3 -c 10.0.2.1 -C $CC -t $DUR -i 1 -J > "$D/iperf3.json" 2>&1
+  x hBulk iperf3 -c 10.0.2.1 -p 5201 -t $DUR -J > "$D/iperf3.json" 2>&1
 else
   sleep $DUR
 fi
-wait $PING; wait $FCT
+wait $FCT
+sleep $IDLE
+kill -INT $PING; wait $PING                # SIGINT: ping prints its summary line
 x r1 tc -s qdisc show dev eth1 > "$D/tc_after.txt"
 rm -rf "$SRV"
 cleanup
