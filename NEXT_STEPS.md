@@ -17,7 +17,7 @@ Screenshots and CSVs: `data/prelim/`
 
 ## 1. What the lecturer asked for at the check-in
 
-Our reading of her requests. **Mohammad emails her on 10.12 to confirm**, especially item D.
+Our reading of her requests – **confirmed by Dr. Shir on 15.12**.
 
 **A. Two-way traffic (דו-צדדי).** Today the download only goes one way (hBulk → hDst), and the
 ping's reply comes back through an unshaped link. Real home links are busy in both directions.
@@ -43,16 +43,40 @@ This shows the problem is the **shared link/queue**, not the shared destination.
 (e.g. 1 MB, 10 MB, 100 MB, and a continuous 30 s download) and compare drops (and RTT).
 Short downloads end while TCP is still in slow start, long ones keep the queue full.
 
-## 2. New topology (dumbbell)
+## 2. New topology (dumbbell) – confirmed by Dr. Shir on 15.12, now in `network.py`
 
 ```
-hBulk  (10.0.1.1) ──┐                      ┌── hDst  (10.0.2.1)  real-time receiver
-                    r1 ══(10 Mbps, both ways)══ r2
-hProbe (10.0.1.2) ──┘                      └── hSink (10.0.2.2)  second bulk receiver
+            server side                                     home side
+hBulk  (10.0.1.1) ──┐                                ┌── hDst  (10.0.2.1)  real-time receiver
+hProbe (10.0.3.1) ──r1 ══(10 Mbps, both directions)══ r2── hSink (10.0.4.1)  2nd bulk receiver
+hLocal (10.0.5.1) ──┘                                
+                r1-eth1 = download queue      r2-eth0 = upload queue
 ```
 - No switches. The r1 ↔ r2 link is the bottleneck: r1 → r2 is "download", r2 → r1 is "upload".
-- The same queue type and limit are set on **both** ends (r1-eth to r2, and r2-eth to r1).
-- Case D3 (bulk not crossing the bottleneck): bulk between two hosts on the same side, e.g. hBulk → hProbe's side, or an extra host on r1.
+- **hProbe's IP changed to 10.0.3.1** (was 10.0.1.2). hDst is still 10.0.2.1. All IPs: `from network import IP`.
+- Case D3 (bulk not crossing the bottleneck): **hBulk → hLocal** (both on r1's side).
+- Directions with iperf3 (server on the receiver side, client on hBulk):
+  download `iperf3 -c <dst>`, upload `iperf3 -c <dst> -R`, both `iperf3 -c <dst> --bidir`.
+
+### How to use it in a trial script (Rasha)
+```python
+from network import build_net, disable_offloads, set_bottleneck, qdisc_stats, start_monitors, stop_monitors, IP
+from short_flows import start_server, run_client
+
+net = build_net(); net.start(); disable_offloads(net)
+save("tc_before.txt", set_bottleneck(net, qdisc, limit))   # BOTH directions (set_queue(r1) = download only)
+mons = start_monitors(net, out)            # -> queue_down.csv, queue_up.csv (+ *_flows.txt)
+srv = start_server(net["hProbe"])          # short flows, download direction
+...                                        # ping + iperf3 bulk as before, with the new options
+run_client(net["hDst"], IP["hProbe"], f"{out}/fct.csv", duration=40)
+stop_monitors(mons); srv.terminate()
+save("tc_after.txt", qdisc_stats(net))
+```
+- `--qdisc` choices are now `fifo, codel, fq_codel, pie`.
+- Short flows cycle through **10 KB, 100 KB, 1 MB, 10 MB**; `fct.csv` has a `size_kb` column.
+  For the upload direction: `start_server(net["hDst"])` + `run_client(net["hProbe"], IP["hDst"], ...)`.
+- Queue monitor CSV columns: `time_s, backlog_bytes, backlog_pkts, drops, sent_pkts, sojourn_est_ms`
+  (drops are cumulative; sojourn_est = backlog bytes × 8 ÷ 10 Mbps).
 
 ## 3. TA tips (from last year) – still planned
 
@@ -78,10 +102,10 @@ FCT per flow size (C) comes from every trial, since the short flows cycle throug
 ## 5. Who does what
 
 ### Mohammad – network (`network.py`, `short_flows.py`)
-- [ ] 10.12 – Email the lecturer our reading of A–E and ask her to confirm
-- [ ] 12.12 – Dumbbell topology (r1 ═ r2, hSink), bottleneck shaped in both directions
-- [ ] 13.12 – Queue monitor on both directions (backlog, drops) + `codel` option
-- [ ] 14.12 – Short flows: several sizes, download and upload direction
+- [x] 10.12 – Email the lecturer our reading of A–E and ask her to confirm (confirmed 15.12)
+- [x] 15.12 – Dumbbell topology (r1 ═ r2, hSink, hLocal), bottleneck shaped in both directions
+- [x] 15.12 – Queue monitor on both directions (backlog, drops) + `codel` / `pie` options
+- [x] 15.12 – Short flows: several sizes, download and upload direction
 - [ ] 18.12 – tcpdump on the bottleneck, both directions (FIFO vs FQ-CoDel, limit 500)
 - [ ] 25.12 – Wireshark analysis + 1 figure
 
