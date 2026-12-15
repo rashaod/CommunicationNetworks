@@ -17,11 +17,7 @@ Screenshots and CSVs: `data/prelim/`
 
 ## 1. What the lecturer asked for at the check-in
 
-<<<<<<< Updated upstream
-Our reading of her requests. **Mohammad emails her on 10.12 to confirm**, especially item D.
-=======
 Our reading of her requests – **confirmed by Dr. Shir on 15.12**.
->>>>>>> Stashed changes
 
 **A. Two-way traffic (דו-צדדי).** Today the download only goes one way (hBulk → hDst), and the
 ping's reply comes back through an unshaped link. Real home links are busy in both directions.
@@ -47,18 +43,6 @@ This shows the problem is the **shared link/queue**, not the shared destination.
 (e.g. 1 MB, 10 MB, 100 MB, and a continuous 30 s download) and compare drops (and RTT).
 Short downloads end while TCP is still in slow start, long ones keep the queue full.
 
-<<<<<<< Updated upstream
-## 2. New topology (dumbbell)
-
-```
-hBulk  (10.0.1.1) ──┐                      ┌── hDst  (10.0.2.1)  real-time receiver
-                    r1 ══(10 Mbps, both ways)══ r2
-hProbe (10.0.1.2) ──┘                      └── hSink (10.0.2.2)  second bulk receiver
-```
-- No switches. The r1 ↔ r2 link is the bottleneck: r1 → r2 is "download", r2 → r1 is "upload".
-- The same queue type and limit are set on **both** ends (r1-eth to r2, and r2-eth to r1).
-- Case D3 (bulk not crossing the bottleneck): bulk between two hosts on the same side, e.g. hBulk → hProbe's side, or an extra host on r1.
-=======
 ## 2. New topology (dumbbell) – confirmed by Dr. Shir on 15.12, now in `network.py`
 
 ```
@@ -93,7 +77,6 @@ save("tc_after.txt", qdisc_stats(net))
   For the upload direction: `start_server(net["hDst"])` + `run_client(net["hProbe"], IP["hDst"], ...)`.
 - Queue monitor CSV columns: `time_s, backlog_bytes, backlog_pkts, drops, sent_pkts, sojourn_est_ms`
   (drops are cumulative; sojourn_est = backlog bytes × 8 ÷ 10 Mbps).
->>>>>>> Stashed changes
 
 ## 3. TA tips (from last year) – still planned
 
@@ -119,17 +102,10 @@ FCT per flow size (C) comes from every trial, since the short flows cycle throug
 ## 5. Who does what
 
 ### Mohammad – network (`network.py`, `short_flows.py`)
-<<<<<<< Updated upstream
-- [ ] 10.12 – Email the lecturer our reading of A–E and ask her to confirm
-- [ ] 12.12 – Dumbbell topology (r1 ═ r2, hSink), bottleneck shaped in both directions
-- [ ] 13.12 – Queue monitor on both directions (backlog, drops) + `codel` option
-- [ ] 14.12 – Short flows: several sizes, download and upload direction
-=======
 - [x] 10.12 – Email the lecturer our reading of A–E and ask her to confirm (confirmed 15.12)
 - [x] 15.12 – Dumbbell topology (r1 ═ r2, hSink, hLocal), bottleneck shaped in both directions
 - [x] 15.12 – Queue monitor on both directions (backlog, drops) + `codel` / `pie` options
 - [x] 15.12 – Short flows: several sizes, download and upload direction
->>>>>>> Stashed changes
 - [ ] 18.12 – tcpdump on the bottleneck, both directions (FIFO vs FQ-CoDel, limit 500)
 - [ ] 25.12 – Wireshark analysis + 1 figure
 
