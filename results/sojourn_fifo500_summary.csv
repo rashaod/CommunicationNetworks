@@ -1,0 +1,5 @@
+router,queue,class,packets,dropped_or_unmatched,median_ms,p95_ms,max_ms
+r1,down,bulk (iperf3),35544,131,174.81,381.521,6397.919
+r1,down,ping,25,0,277.251,4706.237,5049.169
+r2,up,bulk (iperf3),35216,694,155.113,415.968,6185.973
+r2,up,ping,24,1,135.976,5867.294,5952.532
