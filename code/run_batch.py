@@ -48,5 +48,6 @@ for r in range(1, args.repeats + 1):
                "--direction", d, "--bulk-size", s, "--dest", dst, "--run", str(r)]
         print(f"[{n}/{total}]", " ".join(cmd[1:]))
         if not args.dry_run:
+            subprocess.run(["mn", "-c"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
             subprocess.run(cmd)
             
