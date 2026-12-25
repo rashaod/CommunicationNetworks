@@ -117,23 +117,23 @@ def leaf_qdisc(qdisc, limit):
     raise ValueError(f"unknown qdisc: {qdisc} (choose from {QDISCS})")
 
 
-def set_queue(router, qdisc, limit, dev=None):
-    """Bottleneck on one interface: HTB limits the speed to 10 Mbps, and the
+def set_queue(router, qdisc, limit, dev=None, rate_mbit=10):
+    """Bottleneck on one interface: HTB limits the speed (default 10 Mbps), and the
     leaf qdisc under it is the queue being tested. Returns 'tc -s qdisc' output."""
     if dev is None:
         dev = DOWN_DEV if router.name == "r1" else UP_DEV
     router.cmd(f"tc qdisc del dev {dev} root 2>/dev/null")
     router.cmd(f"tc qdisc add dev {dev} root handle 1: htb default 10")
-    router.cmd(f"tc class add dev {dev} parent 1: classid 1:10 htb rate {RATE} ceil {RATE}")
+    router.cmd(f"tc class add dev {dev} parent 1: classid 1:10 htb rate {rate_mbit}mbit ceil {rate_mbit}mbit")
     router.cmd(f"tc qdisc add dev {dev} parent 1:10 handle 10: {leaf_qdisc(qdisc, limit)}")
     return router.cmd(f"tc -s qdisc show dev {dev}")
 
 
-def set_bottleneck(net, qdisc, limit):
+def set_bottleneck(net, qdisc, limit, rate_mbit=10):
     """Same queue type and limit on BOTH directions of the r1 <-> r2 link.
     Returns the 'tc -s qdisc' output of both, for logging."""
-    down = set_queue(net["r1"], qdisc, limit, DOWN_DEV)
-    up = set_queue(net["r2"], qdisc, limit, UP_DEV)
+    down = set_queue(net["r1"], qdisc, limit, DOWN_DEV, rate_mbit)
+    up = set_queue(net["r2"], qdisc, limit, UP_DEV, rate_mbit)
     return f"### down ({DOWN_DEV})\n{down}\n### up ({UP_DEV})\n{up}"
 
 
@@ -150,7 +150,7 @@ SENT = re.compile(r"Sent (\d+) bytes (\d+) pkt \(dropped (\d+), overlimits (\d+)
 BACKLOG = re.compile(r"backlog (\d+(?:\.\d+)?)([KM]?)b (\d+)p")
 
 
-def parse_leaf(tc_output):
+def parse_leaf(tc_output, rate_bps=RATE_BPS):
     """Numbers of the tested queue (handle 10:) from 'tc -s qdisc show dev X'."""
     m = LEAF_BLOCK.search(tc_output)
     if not m:
@@ -165,12 +165,12 @@ def parse_leaf(tc_output):
         "sent_bytes": int(s.group(1)), "sent_pkts": int(s.group(2)),
         "drops": int(s.group(3)),
         "backlog_bytes": backlog_bytes, "backlog_pkts": int(b.group(3)),
-        # estimated queueing delay: how long the backlog takes to send at 10 Mbps
-        "sojourn_est_ms": round(backlog_bytes * 8 / RATE_BPS * 1000, 3),
+        # estimated queueing delay: how long the backlog takes to send at the link rate
+        "sojourn_est_ms": round(backlog_bytes * 8 / rate_bps * 1000, 3),
     }
 
 
-def monitor(dev, out, interval, flows_out=None, flows_every=1.0):
+def monitor(dev, out, interval, flows_out=None, flows_every=1.0, rate_mbit=10):
     """Runs INSIDE a router: sample the queue every `interval` s into a CSV.
     With flows_out, also dump fq_codel's per-flow stats every `flows_every` s."""
     import subprocess
@@ -184,7 +184,7 @@ def monitor(dev, out, interval, flows_out=None, flows_every=1.0):
             now = time.time()
             txt = subprocess.run(["tc", "-s", "qdisc", "show", "dev", dev],
                                  capture_output=True, text=True).stdout
-            row = parse_leaf(txt)
+            row = parse_leaf(txt, rate_mbit * 1e6)
             if row:
                 row["time_s"] = round(now - t0, 3)
                 f.write(",".join(str(row[c]) for c in cols) + "\n")
@@ -198,13 +198,13 @@ def monitor(dev, out, interval, flows_out=None, flows_every=1.0):
             time.sleep(max(0.0, interval - (time.time() - now)))
 
 
-def start_monitors(net, outdir, interval=0.1, per_flow=True):
+def start_monitors(net, outdir, interval=0.1, per_flow=True, rate_mbit=10):
     """Start one queue monitor per bottleneck direction. Writes
     outdir/queue_down.csv, outdir/queue_up.csv (and *_flows.txt for fq_codel)."""
     procs = []
     for router, dev, name in (("r1", DOWN_DEV, "down"), ("r2", UP_DEV, "up")):
         cmd = ["python3", SCRIPT, "monitor", "--dev", dev, "--interval", str(interval),
-               "--out", os.path.join(outdir, f"queue_{name}.csv")]
+               "--out", os.path.join(outdir, f"queue_{name}.csv"), "--rate", str(rate_mbit)]
         if per_flow:
             cmd += ["--flows-out", os.path.join(outdir, f"queue_{name}_flows.txt")]
         procs.append(net[router].popen(cmd))
@@ -220,12 +220,12 @@ def stop_monitors(procs):
 
 # -------------------------------------------------------------------- main --
 
-def start(qdisc, limit):
+def start(qdisc, limit, rate_mbit=10):
     """Build, start and configure the network. Returns the started net."""
     net = build_net()
     net.start()
     disable_offloads(net)
-    print(set_bottleneck(net, qdisc, limit))
+    print(set_bottleneck(net, qdisc, limit, rate_mbit))
     return net
 
 
@@ -237,19 +237,21 @@ def main():
         p.add_argument("--out", required=True)
         p.add_argument("--interval", type=float, default=0.1)
         p.add_argument("--flows-out")
+        p.add_argument("--rate", type=float, default=10, help="link rate in Mbps")
         a = p.parse_args()
-        monitor(a.dev, a.out, a.interval, a.flows_out)
+        monitor(a.dev, a.out, a.interval, a.flows_out, rate_mbit=a.rate)
         return
 
     parser = argparse.ArgumentParser(description="Bufferbloat testbed (dumbbell)")
     parser.add_argument("--qdisc", choices=QDISCS, default="fifo")
     parser.add_argument("--limit", type=int, default=100, help="queue limit in packets")
+    parser.add_argument("--rate", type=float, default=10, help="bottleneck speed in Mbps")
     args = parser.parse_args()
 
     from mininet.cli import CLI
     from mininet.log import setLogLevel
     setLogLevel("info")
-    net = start(args.qdisc, args.limit)
+    net = start(args.qdisc, args.limit, args.rate)
     net.pingAll()
     CLI(net)
     net.stop()

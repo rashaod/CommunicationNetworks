@@ -11,10 +11,18 @@ p.add_argument("--direction", choices=["down", "up", "both", "none"], default="d
 p.add_argument("--bulk-size", default="cont")   # cont = 30 s, or 1M / 10M / 100M
 p.add_argument("--dest", choices=["hDst", "hSink", "hLocal"], default="hDst")
 p.add_argument("--run", type=int, default=1)
+# Probe flows must stay SMALL, or they fill the bottleneck themselves (run 1 lesson).
+# Big flows (1000, 10000 KB) are measured alone in experiment E5.
+p.add_argument("--fct-sizes", default="10,100", help="short-flow sizes in KB, e.g. 10,100")
+p.add_argument("--duration", type=int, default=30, help="seconds of bulk traffic and short flows")
+p.add_argument("--rate", type=float, default=10, help="bottleneck speed in Mbps (E6)")
+p.add_argument("--outdir", default="data/run2")
 args = p.parse_args()
 
-out = (f"data/{args.qdisc}_L{args.limit}_{args.direction}_"
-       f"{args.bulk_size}_{args.dest}_r{args.run}")
+fct_sizes = [int(x) for x in args.fct_sizes.split(",")]
+rate_tag = "" if args.rate == 10 else f"_R{args.rate:g}"   # 10 Mbps keeps the old names
+out = (f"{args.outdir}/{args.qdisc}_L{args.limit}_{args.direction}_"
+       f"{args.bulk_size}_{args.dest}_f{args.fct_sizes.replace(',', '-')}{rate_tag}_r{args.run}")
 os.makedirs(out, exist_ok=True)
 print("Saving to", out)
 
@@ -26,13 +34,13 @@ net = build_net()
 net.start()
 try:
     disable_offloads(net)
-    save("tc_before.txt", set_bottleneck(net, args.qdisc, args.limit))
+    save("tc_before.txt", set_bottleneck(net, args.qdisc, args.limit, args.rate))
     hBulk, hProbe, hDst = net["hBulk"], net["hProbe"], net["hDst"]
     dest = net[args.dest]
 
     dest.cmd("iperf3 -s -p 5201 -D")
     srv = start_server(hProbe)
-    mons = start_monitors(net, out)
+    mons = start_monitors(net, out, rate_mbit=args.rate)
     time.sleep(3)
 
     ping_file = open(f"{out}/ping.txt", "w")
@@ -41,7 +49,7 @@ try:
 
     bulk = None
     if args.direction != "none":
-        size = " -t 30" if args.bulk_size == "cont" else f" -n {args.bulk_size}"
+        size = f" -t {args.duration}" if args.bulk_size == "cont" else f" -n {args.bulk_size}"
         iperf_file = open(f"{out}/iperf3.json", "w")
         if args.direction == "up":
             # real upload: destination host sends to hBulk
@@ -54,7 +62,7 @@ try:
                 cmd += " --bidir"
             bulk = hBulk.popen(cmd, stdout=iperf_file)
 
-    run_client(hDst, IP["hProbe"], f"{out}/fct.csv", duration=30)
+    run_client(hDst, IP["hProbe"], f"{out}/fct.csv", sizes_kb=fct_sizes, duration=args.duration)
 
     if bulk:
         try:

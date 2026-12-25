@@ -1,0 +1,19 @@
+### down (r1-eth1)
+qdisc htb 1: root refcnt 3 r2q 10 default 0x10 direct_packets_stat 0 direct_qlen 1000
+ Sent 29976565 bytes 20121 pkt (dropped 319, overlimits 18075 requeues 0) 
+ backlog 0b 0p requeues 0
+qdisc codel 10: parent 1:10 limit 500p target 5ms interval 100ms 
+ Sent 29976565 bytes 20121 pkt (dropped 319, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+  count 4 lastcount 2 ldelay 2us drop_next 0us
+  maxpacket 1514 ecn_mark 0 drop_overlimit 0
+
+### up (r2-eth0)
+qdisc htb 1: root refcnt 3 r2q 10 default 0x10 direct_packets_stat 0 direct_qlen 1000
+ Sent 890594 bytes 12846 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+qdisc codel 10: parent 1:10 limit 500p target 5ms interval 100ms 
+ Sent 890594 bytes 12846 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+  count 0 lastcount 0 ldelay 1us drop_next 0us
+  maxpacket 393 ecn_mark 0 drop_overlimit 0
