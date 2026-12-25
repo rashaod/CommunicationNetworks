@@ -1,0 +1,767 @@
+nohup: ignoring input
+Saving to data/run2/fifo_L20_down_cont_hDst_f10-100_r1
+Done
+Saving to data/run2/fifo_L50_down_cont_hDst_f10-100_r1
+Done
+Saving to data/run2/fifo_L100_down_cont_hDst_f10-100_r1
+Done
+Saving to data/run2/fifo_L200_down_cont_hDst_f10-100_r1
+Done
+Saving to data/run2/fifo_L500_down_cont_hDst_f10-100_r1
+Done
+Saving to data/run2/codel_L20_down_cont_hDst_f10-100_r1
+Done
+Saving to data/run2/codel_L50_down_cont_hDst_f10-100_r1
+Done
+Saving to data/run2/codel_L100_down_cont_hDst_f10-100_r1
+Done
+Saving to data/run2/codel_L200_down_cont_hDst_f10-100_r1
+Done
+Saving to data/run2/codel_L500_down_cont_hDst_f10-100_r1
+Done
+Saving to data/run2/fq_codel_L20_down_cont_hDst_f10-100_r1
+Done
+Saving to data/run2/fq_codel_L50_down_cont_hDst_f10-100_r1
+Done
+Saving to data/run2/fq_codel_L100_down_cont_hDst_f10-100_r1
+Done
+Saving to data/run2/fq_codel_L200_down_cont_hDst_f10-100_r1
+Done
+Saving to data/run2/fq_codel_L500_down_cont_hDst_f10-100_r1
+Done
+Saving to data/run2/fifo_L100_up_cont_hDst_f10-100_r1
+Done
+Saving to data/run2/fifo_L100_both_cont_hDst_f10-100_r1
+Done
+Saving to data/run2/fifo_L500_up_cont_hDst_f10-100_r1
+Done
+Saving to data/run2/fifo_L500_both_cont_hDst_f10-100_r1
+Done
+Saving to data/run2/codel_L100_up_cont_hDst_f10-100_r1
+Done
+Saving to data/run2/codel_L100_both_cont_hDst_f10-100_r1
+Done
+Saving to data/run2/codel_L500_up_cont_hDst_f10-100_r1
+Done
+Saving to data/run2/codel_L500_both_cont_hDst_f10-100_r1
+Done
+Saving to data/run2/fq_codel_L100_up_cont_hDst_f10-100_r1
+Done
+Saving to data/run2/fq_codel_L100_both_cont_hDst_f10-100_r1
+Done
+Saving to data/run2/fq_codel_L500_up_cont_hDst_f10-100_r1
+Done
+Saving to data/run2/fq_codel_L500_both_cont_hDst_f10-100_r1
+Done
+Saving to data/run2/fifo_L100_down_1M_hDst_f10-100_r1
+Done
+Saving to data/run2/fifo_L100_down_10M_hDst_f10-100_r1
+Done
+Saving to data/run2/fifo_L100_down_100M_hDst_f10-100_r1
+Done
+Saving to data/run2/codel_L100_down_1M_hDst_f10-100_r1
+Done
+Saving to data/run2/codel_L100_down_10M_hDst_f10-100_r1
+Done
+Saving to data/run2/codel_L100_down_100M_hDst_f10-100_r1
+Done
+Saving to data/run2/fq_codel_L100_down_1M_hDst_f10-100_r1
+Done
+Saving to data/run2/fq_codel_L100_down_10M_hDst_f10-100_r1
+Done
+Saving to data/run2/fq_codel_L100_down_100M_hDst_f10-100_r1
+Done
+Saving to data/run2/fifo_L500_down_cont_hSink_f10-100_r1
+Done
+Saving to data/run2/fifo_L500_down_cont_hLocal_f10-100_r1
+Done
+Saving to data/run2/codel_L500_down_cont_hSink_f10-100_r1
+Done
+Saving to data/run2/codel_L500_down_cont_hLocal_f10-100_r1
+Done
+Saving to data/run2/fq_codel_L500_down_cont_hSink_f10-100_r1
+Done
+Saving to data/run2/fq_codel_L500_down_cont_hLocal_f10-100_r1
+Done
+Saving to data/run2/fifo_L100_down_cont_hDst_f1000_r1
+Done
+Saving to data/run2/fifo_L100_down_cont_hDst_f10000_r1
+Done
+Saving to data/run2/fifo_L500_down_cont_hDst_f1000_r1
+Done
+Saving to data/run2/fifo_L500_down_cont_hDst_f10000_r1
+Done
+Saving to data/run2/fq_codel_L100_down_cont_hDst_f1000_r1
+Done
+Saving to data/run2/fq_codel_L100_down_cont_hDst_f10000_r1
+Done
+Saving to data/run2/fq_codel_L500_down_cont_hDst_f1000_r1
+Done
+Saving to data/run2/fq_codel_L500_down_cont_hDst_f10000_r1
+Done
+Saving to data/run2/fifo_L100_none_cont_hDst_f10-100_r1
+Done
+51 conditions x 5 repeats = 255 trials
+[1/255] code/run_trial.py --qdisc fifo --limit 20 --direction down --bulk-size cont --dest hDst --run 1 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[2/255] code/run_trial.py --qdisc fifo --limit 50 --direction down --bulk-size cont --dest hDst --run 1 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[3/255] code/run_trial.py --qdisc fifo --limit 100 --direction down --bulk-size cont --dest hDst --run 1 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[4/255] code/run_trial.py --qdisc fifo --limit 200 --direction down --bulk-size cont --dest hDst --run 1 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[5/255] code/run_trial.py --qdisc fifo --limit 500 --direction down --bulk-size cont --dest hDst --run 1 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[6/255] code/run_trial.py --qdisc codel --limit 20 --direction down --bulk-size cont --dest hDst --run 1 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[7/255] code/run_trial.py --qdisc codel --limit 50 --direction down --bulk-size cont --dest hDst --run 1 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[8/255] code/run_trial.py --qdisc codel --limit 100 --direction down --bulk-size cont --dest hDst --run 1 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[9/255] code/run_trial.py --qdisc codel --limit 200 --direction down --bulk-size cont --dest hDst --run 1 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[10/255] code/run_trial.py --qdisc codel --limit 500 --direction down --bulk-size cont --dest hDst --run 1 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[11/255] code/run_trial.py --qdisc fq_codel --limit 20 --direction down --bulk-size cont --dest hDst --run 1 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[12/255] code/run_trial.py --qdisc fq_codel --limit 50 --direction down --bulk-size cont --dest hDst --run 1 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[13/255] code/run_trial.py --qdisc fq_codel --limit 100 --direction down --bulk-size cont --dest hDst --run 1 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[14/255] code/run_trial.py --qdisc fq_codel --limit 200 --direction down --bulk-size cont --dest hDst --run 1 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[15/255] code/run_trial.py --qdisc fq_codel --limit 500 --direction down --bulk-size cont --dest hDst --run 1 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[16/255] code/run_trial.py --qdisc fifo --limit 100 --direction up --bulk-size cont --dest hDst --run 1 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[17/255] code/run_trial.py --qdisc fifo --limit 100 --direction both --bulk-size cont --dest hDst --run 1 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[18/255] code/run_trial.py --qdisc fifo --limit 500 --direction up --bulk-size cont --dest hDst --run 1 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[19/255] code/run_trial.py --qdisc fifo --limit 500 --direction both --bulk-size cont --dest hDst --run 1 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[20/255] code/run_trial.py --qdisc codel --limit 100 --direction up --bulk-size cont --dest hDst --run 1 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[21/255] code/run_trial.py --qdisc codel --limit 100 --direction both --bulk-size cont --dest hDst --run 1 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[22/255] code/run_trial.py --qdisc codel --limit 500 --direction up --bulk-size cont --dest hDst --run 1 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[23/255] code/run_trial.py --qdisc codel --limit 500 --direction both --bulk-size cont --dest hDst --run 1 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[24/255] code/run_trial.py --qdisc fq_codel --limit 100 --direction up --bulk-size cont --dest hDst --run 1 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[25/255] code/run_trial.py --qdisc fq_codel --limit 100 --direction both --bulk-size cont --dest hDst --run 1 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[26/255] code/run_trial.py --qdisc fq_codel --limit 500 --direction up --bulk-size cont --dest hDst --run 1 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[27/255] code/run_trial.py --qdisc fq_codel --limit 500 --direction both --bulk-size cont --dest hDst --run 1 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[28/255] code/run_trial.py --qdisc fifo --limit 100 --direction down --bulk-size 1M --dest hDst --run 1 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[29/255] code/run_trial.py --qdisc fifo --limit 100 --direction down --bulk-size 10M --dest hDst --run 1 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[30/255] code/run_trial.py --qdisc fifo --limit 100 --direction down --bulk-size 100M --dest hDst --run 1 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[31/255] code/run_trial.py --qdisc codel --limit 100 --direction down --bulk-size 1M --dest hDst --run 1 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[32/255] code/run_trial.py --qdisc codel --limit 100 --direction down --bulk-size 10M --dest hDst --run 1 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[33/255] code/run_trial.py --qdisc codel --limit 100 --direction down --bulk-size 100M --dest hDst --run 1 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[34/255] code/run_trial.py --qdisc fq_codel --limit 100 --direction down --bulk-size 1M --dest hDst --run 1 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[35/255] code/run_trial.py --qdisc fq_codel --limit 100 --direction down --bulk-size 10M --dest hDst --run 1 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[36/255] code/run_trial.py --qdisc fq_codel --limit 100 --direction down --bulk-size 100M --dest hDst --run 1 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[37/255] code/run_trial.py --qdisc fifo --limit 500 --direction down --bulk-size cont --dest hSink --run 1 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[38/255] code/run_trial.py --qdisc fifo --limit 500 --direction down --bulk-size cont --dest hLocal --run 1 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[39/255] code/run_trial.py --qdisc codel --limit 500 --direction down --bulk-size cont --dest hSink --run 1 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[40/255] code/run_trial.py --qdisc codel --limit 500 --direction down --bulk-size cont --dest hLocal --run 1 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[41/255] code/run_trial.py --qdisc fq_codel --limit 500 --direction down --bulk-size cont --dest hSink --run 1 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[42/255] code/run_trial.py --qdisc fq_codel --limit 500 --direction down --bulk-size cont --dest hLocal --run 1 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[43/255] code/run_trial.py --qdisc fifo --limit 100 --direction down --bulk-size cont --dest hDst --run 1 --fct-sizes 1000 --duration 60 --outdir data/run2
+[44/255] code/run_trial.py --qdisc fifo --limit 100 --direction down --bulk-size cont --dest hDst --run 1 --fct-sizes 10000 --duration 60 --outdir data/run2
+[45/255] code/run_trial.py --qdisc fifo --limit 500 --direction down --bulk-size cont --dest hDst --run 1 --fct-sizes 1000 --duration 60 --outdir data/run2
+[46/255] code/run_trial.py --qdisc fifo --limit 500 --direction down --bulk-size cont --dest hDst --run 1 --fct-sizes 10000 --duration 60 --outdir data/run2
+[47/255] code/run_trial.py --qdisc fq_codel --limit 100 --direction down --bulk-size cont --dest hDst --run 1 --fct-sizes 1000 --duration 60 --outdir data/run2
+[48/255] code/run_trial.py --qdisc fq_codel --limit 100 --direction down --bulk-size cont --dest hDst --run 1 --fct-sizes 10000 --duration 60 --outdir data/run2
+[49/255] code/run_trial.py --qdisc fq_codel --limit 500 --direction down --bulk-size cont --dest hDst --run 1 --fct-sizes 1000 --duration 60 --outdir data/run2
+[50/255] code/run_trial.py --qdisc fq_codel --limit 500 --direction down --bulk-size cont --dest hDst --run 1 --fct-sizes 10000 --duration 60 --outdir data/run2
+[51/255] code/run_trial.py --qdisc fifo --limit 100 --direction none --bulk-size cont --dest hDst --run 1 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[52/255] code/run_trial.py --qdisc fifo --limit 100 --direction none --bulk-size cont --dest hDst --run 2 --fct-sizes 10,100 --duration 30 --outdir data/run2Saving to data/run2/fifo_L100_none_cont_hDst_f10-100_r2
+Done
+Saving to data/run2/fq_codel_L500_down_cont_hDst_f10000_r2
+Done
+Saving to data/run2/fq_codel_L500_down_cont_hDst_f1000_r2
+Done
+Saving to data/run2/fq_codel_L100_down_cont_hDst_f10000_r2
+Done
+Saving to data/run2/fq_codel_L100_down_cont_hDst_f1000_r2
+Done
+Saving to data/run2/fifo_L500_down_cont_hDst_f10000_r2
+Done
+Saving to data/run2/fifo_L500_down_cont_hDst_f1000_r2
+Done
+Saving to data/run2/fifo_L100_down_cont_hDst_f10000_r2
+Done
+Saving to data/run2/fifo_L100_down_cont_hDst_f1000_r2
+Done
+Saving to data/run2/fq_codel_L500_down_cont_hLocal_f10-100_r2
+Done
+Saving to data/run2/fq_codel_L500_down_cont_hSink_f10-100_r2
+Done
+Saving to data/run2/codel_L500_down_cont_hLocal_f10-100_r2
+Done
+Saving to data/run2/codel_L500_down_cont_hSink_f10-100_r2
+Done
+Saving to data/run2/fifo_L500_down_cont_hLocal_f10-100_r2
+Done
+Saving to data/run2/fifo_L500_down_cont_hSink_f10-100_r2
+Done
+Saving to data/run2/fq_codel_L100_down_100M_hDst_f10-100_r2
+Done
+Saving to data/run2/fq_codel_L100_down_10M_hDst_f10-100_r2
+Done
+Saving to data/run2/fq_codel_L100_down_1M_hDst_f10-100_r2
+Done
+Saving to data/run2/codel_L100_down_100M_hDst_f10-100_r2
+Done
+Saving to data/run2/codel_L100_down_10M_hDst_f10-100_r2
+Done
+Saving to data/run2/codel_L100_down_1M_hDst_f10-100_r2
+Done
+Saving to data/run2/fifo_L100_down_100M_hDst_f10-100_r2
+Done
+Saving to data/run2/fifo_L100_down_10M_hDst_f10-100_r2
+Done
+Saving to data/run2/fifo_L100_down_1M_hDst_f10-100_r2
+Done
+Saving to data/run2/fq_codel_L500_both_cont_hDst_f10-100_r2
+Done
+Saving to data/run2/fq_codel_L500_up_cont_hDst_f10-100_r2
+Done
+Saving to data/run2/fq_codel_L100_both_cont_hDst_f10-100_r2
+Done
+Saving to data/run2/fq_codel_L100_up_cont_hDst_f10-100_r2
+Done
+Saving to data/run2/codel_L500_both_cont_hDst_f10-100_r2
+Done
+Saving to data/run2/codel_L500_up_cont_hDst_f10-100_r2
+Done
+Saving to data/run2/codel_L100_both_cont_hDst_f10-100_r2
+Done
+Saving to data/run2/codel_L100_up_cont_hDst_f10-100_r2
+Done
+Saving to data/run2/fifo_L500_both_cont_hDst_f10-100_r2
+Done
+Saving to data/run2/fifo_L500_up_cont_hDst_f10-100_r2
+Done
+Saving to data/run2/fifo_L100_both_cont_hDst_f10-100_r2
+Done
+Saving to data/run2/fifo_L100_up_cont_hDst_f10-100_r2
+Done
+Saving to data/run2/fq_codel_L500_down_cont_hDst_f10-100_r2
+Done
+Saving to data/run2/fq_codel_L200_down_cont_hDst_f10-100_r2
+Done
+Saving to data/run2/fq_codel_L100_down_cont_hDst_f10-100_r2
+Done
+Saving to data/run2/fq_codel_L50_down_cont_hDst_f10-100_r2
+Done
+Saving to data/run2/fq_codel_L20_down_cont_hDst_f10-100_r2
+Done
+Saving to data/run2/codel_L500_down_cont_hDst_f10-100_r2
+Done
+Saving to data/run2/codel_L200_down_cont_hDst_f10-100_r2
+Done
+Saving to data/run2/codel_L100_down_cont_hDst_f10-100_r2
+Done
+Saving to data/run2/codel_L50_down_cont_hDst_f10-100_r2
+Done
+Saving to data/run2/codel_L20_down_cont_hDst_f10-100_r2
+Done
+Saving to data/run2/fifo_L500_down_cont_hDst_f10-100_r2
+Done
+Saving to data/run2/fifo_L200_down_cont_hDst_f10-100_r2
+Done
+Saving to data/run2/fifo_L100_down_cont_hDst_f10-100_r2
+Done
+Saving to data/run2/fifo_L50_down_cont_hDst_f10-100_r2
+Done
+Saving to data/run2/fifo_L20_down_cont_hDst_f10-100_r2
+Done
+Saving to data/run2/fifo_L20_down_cont_hDst_f10-100_r3
+Done
+
+[53/255] code/run_trial.py --qdisc fq_codel --limit 500 --direction down --bulk-size cont --dest hDst --run 2 --fct-sizes 10000 --duration 60 --outdir data/run2
+[54/255] code/run_trial.py --qdisc fq_codel --limit 500 --direction down --bulk-size cont --dest hDst --run 2 --fct-sizes 1000 --duration 60 --outdir data/run2
+[55/255] code/run_trial.py --qdisc fq_codel --limit 100 --direction down --bulk-size cont --dest hDst --run 2 --fct-sizes 10000 --duration 60 --outdir data/run2
+[56/255] code/run_trial.py --qdisc fq_codel --limit 100 --direction down --bulk-size cont --dest hDst --run 2 --fct-sizes 1000 --duration 60 --outdir data/run2
+[57/255] code/run_trial.py --qdisc fifo --limit 500 --direction down --bulk-size cont --dest hDst --run 2 --fct-sizes 10000 --duration 60 --outdir data/run2
+[58/255] code/run_trial.py --qdisc fifo --limit 500 --direction down --bulk-size cont --dest hDst --run 2 --fct-sizes 1000 --duration 60 --outdir data/run2
+[59/255] code/run_trial.py --qdisc fifo --limit 100 --direction down --bulk-size cont --dest hDst --run 2 --fct-sizes 10000 --duration 60 --outdir data/run2
+[60/255] code/run_trial.py --qdisc fifo --limit 100 --direction down --bulk-size cont --dest hDst --run 2 --fct-sizes 1000 --duration 60 --outdir data/run2
+[61/255] code/run_trial.py --qdisc fq_codel --limit 500 --direction down --bulk-size cont --dest hLocal --run 2 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[62/255] code/run_trial.py --qdisc fq_codel --limit 500 --direction down --bulk-size cont --dest hSink --run 2 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[63/255] code/run_trial.py --qdisc codel --limit 500 --direction down --bulk-size cont --dest hLocal --run 2 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[64/255] code/run_trial.py --qdisc codel --limit 500 --direction down --bulk-size cont --dest hSink --run 2 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[65/255] code/run_trial.py --qdisc fifo --limit 500 --direction down --bulk-size cont --dest hLocal --run 2 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[66/255] code/run_trial.py --qdisc fifo --limit 500 --direction down --bulk-size cont --dest hSink --run 2 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[67/255] code/run_trial.py --qdisc fq_codel --limit 100 --direction down --bulk-size 100M --dest hDst --run 2 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[68/255] code/run_trial.py --qdisc fq_codel --limit 100 --direction down --bulk-size 10M --dest hDst --run 2 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[69/255] code/run_trial.py --qdisc fq_codel --limit 100 --direction down --bulk-size 1M --dest hDst --run 2 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[70/255] code/run_trial.py --qdisc codel --limit 100 --direction down --bulk-size 100M --dest hDst --run 2 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[71/255] code/run_trial.py --qdisc codel --limit 100 --direction down --bulk-size 10M --dest hDst --run 2 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[72/255] code/run_trial.py --qdisc codel --limit 100 --direction down --bulk-size 1M --dest hDst --run 2 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[73/255] code/run_trial.py --qdisc fifo --limit 100 --direction down --bulk-size 100M --dest hDst --run 2 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[74/255] code/run_trial.py --qdisc fifo --limit 100 --direction down --bulk-size 10M --dest hDst --run 2 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[75/255] code/run_trial.py --qdisc fifo --limit 100 --direction down --bulk-size 1M --dest hDst --run 2 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[76/255] code/run_trial.py --qdisc fq_codel --limit 500 --direction both --bulk-size cont --dest hDst --run 2 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[77/255] code/run_trial.py --qdisc fq_codel --limit 500 --direction up --bulk-size cont --dest hDst --run 2 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[78/255] code/run_trial.py --qdisc fq_codel --limit 100 --direction both --bulk-size cont --dest hDst --run 2 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[79/255] code/run_trial.py --qdisc fq_codel --limit 100 --direction up --bulk-size cont --dest hDst --run 2 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[80/255] code/run_trial.py --qdisc codel --limit 500 --direction both --bulk-size cont --dest hDst --run 2 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[81/255] code/run_trial.py --qdisc codel --limit 500 --direction up --bulk-size cont --dest hDst --run 2 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[82/255] code/run_trial.py --qdisc codel --limit 100 --direction both --bulk-size cont --dest hDst --run 2 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[83/255] code/run_trial.py --qdisc codel --limit 100 --direction up --bulk-size cont --dest hDst --run 2 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[84/255] code/run_trial.py --qdisc fifo --limit 500 --direction both --bulk-size cont --dest hDst --run 2 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[85/255] code/run_trial.py --qdisc fifo --limit 500 --direction up --bulk-size cont --dest hDst --run 2 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[86/255] code/run_trial.py --qdisc fifo --limit 100 --direction both --bulk-size cont --dest hDst --run 2 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[87/255] code/run_trial.py --qdisc fifo --limit 100 --direction up --bulk-size cont --dest hDst --run 2 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[88/255] code/run_trial.py --qdisc fq_codel --limit 500 --direction down --bulk-size cont --dest hDst --run 2 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[89/255] code/run_trial.py --qdisc fq_codel --limit 200 --direction down --bulk-size cont --dest hDst --run 2 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[90/255] code/run_trial.py --qdisc fq_codel --limit 100 --direction down --bulk-size cont --dest hDst --run 2 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[91/255] code/run_trial.py --qdisc fq_codel --limit 50 --direction down --bulk-size cont --dest hDst --run 2 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[92/255] code/run_trial.py --qdisc fq_codel --limit 20 --direction down --bulk-size cont --dest hDst --run 2 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[93/255] code/run_trial.py --qdisc codel --limit 500 --direction down --bulk-size cont --dest hDst --run 2 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[94/255] code/run_trial.py --qdisc codel --limit 200 --direction down --bulk-size cont --dest hDst --run 2 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[95/255] code/run_trial.py --qdisc codel --limit 100 --direction down --bulk-size cont --dest hDst --run 2 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[96/255] code/run_trial.py --qdisc codel --limit 50 --direction down --bulk-size cont --dest hDst --run 2 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[97/255] code/run_trial.py --qdisc codel --limit 20 --direction down --bulk-size cont --dest hDst --run 2 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[98/255] code/run_trial.py --qdisc fifo --limit 500 --direction down --bulk-size cont --dest hDst --run 2 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[99/255] code/run_trial.py --qdisc fifo --limit 200 --direction down --bulk-size cont --dest hDst --run 2 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[100/255] code/run_trial.py --qdisc fifo --limit 100 --direction down --bulk-size cont --dest hDst --run 2 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[101/255] code/run_trial.py --qdisc fifo --limit 50 --direction down --bulk-size cont --dest hDst --run 2 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[102/255] code/run_trial.py --qdisc fifo --limit 20 --direction down --bulk-size cont --dest hDst --run 2 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[103/255] code/run_trial.py --qdisc fifo --limit 20 --direction down --bulk-size cont --dest hDst --run 3 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[104/255] code/run_trial.py --qdisc fifo --limit 50 --direction down --bulk-size cont --dest hDst --run 3 --fct-sizes 10,100 --duration 30 --outdir data/run2Saving to data/run2/fifo_L50_down_cont_hDst_f10-100_r3
+Done
+Saving to data/run2/fifo_L100_down_cont_hDst_f10-100_r3
+Done
+Saving to data/run2/fifo_L200_down_cont_hDst_f10-100_r3
+Done
+Saving to data/run2/fifo_L500_down_cont_hDst_f10-100_r3
+Done
+Saving to data/run2/codel_L20_down_cont_hDst_f10-100_r3
+Done
+Saving to data/run2/codel_L50_down_cont_hDst_f10-100_r3
+Done
+Saving to data/run2/codel_L100_down_cont_hDst_f10-100_r3
+Done
+Saving to data/run2/codel_L200_down_cont_hDst_f10-100_r3
+Done
+Saving to data/run2/codel_L500_down_cont_hDst_f10-100_r3
+Done
+Saving to data/run2/fq_codel_L20_down_cont_hDst_f10-100_r3
+Done
+Saving to data/run2/fq_codel_L50_down_cont_hDst_f10-100_r3
+Done
+Saving to data/run2/fq_codel_L100_down_cont_hDst_f10-100_r3
+Done
+Saving to data/run2/fq_codel_L200_down_cont_hDst_f10-100_r3
+Done
+Saving to data/run2/fq_codel_L500_down_cont_hDst_f10-100_r3
+Done
+Saving to data/run2/fifo_L100_up_cont_hDst_f10-100_r3
+Done
+Saving to data/run2/fifo_L100_both_cont_hDst_f10-100_r3
+Done
+Saving to data/run2/fifo_L500_up_cont_hDst_f10-100_r3
+Done
+Saving to data/run2/fifo_L500_both_cont_hDst_f10-100_r3
+Done
+Saving to data/run2/codel_L100_up_cont_hDst_f10-100_r3
+Done
+Saving to data/run2/codel_L100_both_cont_hDst_f10-100_r3
+Done
+Saving to data/run2/codel_L500_up_cont_hDst_f10-100_r3
+Done
+Saving to data/run2/codel_L500_both_cont_hDst_f10-100_r3
+Done
+Saving to data/run2/fq_codel_L100_up_cont_hDst_f10-100_r3
+Done
+Saving to data/run2/fq_codel_L100_both_cont_hDst_f10-100_r3
+Done
+Saving to data/run2/fq_codel_L500_up_cont_hDst_f10-100_r3
+Done
+Saving to data/run2/fq_codel_L500_both_cont_hDst_f10-100_r3
+Done
+Saving to data/run2/fifo_L100_down_1M_hDst_f10-100_r3
+Done
+Saving to data/run2/fifo_L100_down_10M_hDst_f10-100_r3
+Done
+Saving to data/run2/fifo_L100_down_100M_hDst_f10-100_r3
+Done
+Saving to data/run2/codel_L100_down_1M_hDst_f10-100_r3
+Done
+Saving to data/run2/codel_L100_down_10M_hDst_f10-100_r3
+Done
+Saving to data/run2/codel_L100_down_100M_hDst_f10-100_r3
+Done
+Saving to data/run2/fq_codel_L100_down_1M_hDst_f10-100_r3
+Done
+Saving to data/run2/fq_codel_L100_down_10M_hDst_f10-100_r3
+Done
+Saving to data/run2/fq_codel_L100_down_100M_hDst_f10-100_r3
+Done
+Saving to data/run2/fifo_L500_down_cont_hSink_f10-100_r3
+Done
+Saving to data/run2/fifo_L500_down_cont_hLocal_f10-100_r3
+Done
+Saving to data/run2/codel_L500_down_cont_hSink_f10-100_r3
+Done
+Saving to data/run2/codel_L500_down_cont_hLocal_f10-100_r3
+Done
+Saving to data/run2/fq_codel_L500_down_cont_hSink_f10-100_r3
+Done
+Saving to data/run2/fq_codel_L500_down_cont_hLocal_f10-100_r3
+Done
+Saving to data/run2/fifo_L100_down_cont_hDst_f1000_r3
+Done
+Saving to data/run2/fifo_L100_down_cont_hDst_f10000_r3
+Done
+Saving to data/run2/fifo_L500_down_cont_hDst_f1000_r3
+Done
+Saving to data/run2/fifo_L500_down_cont_hDst_f10000_r3
+Done
+Saving to data/run2/fq_codel_L100_down_cont_hDst_f1000_r3
+Done
+Saving to data/run2/fq_codel_L100_down_cont_hDst_f10000_r3
+Done
+Saving to data/run2/fq_codel_L500_down_cont_hDst_f1000_r3
+Done
+Saving to data/run2/fq_codel_L500_down_cont_hDst_f10000_r3
+Done
+Saving to data/run2/fifo_L100_none_cont_hDst_f10-100_r3
+Done
+Saving to data/run2/fifo_L100_none_cont_hDst_f10-100_r4
+Done
+Saving to data/run2/fq_codel_L500_down_cont_hDst_f10000_r4
+Done
+
+[105/255] code/run_trial.py --qdisc fifo --limit 100 --direction down --bulk-size cont --dest hDst --run 3 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[106/255] code/run_trial.py --qdisc fifo --limit 200 --direction down --bulk-size cont --dest hDst --run 3 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[107/255] code/run_trial.py --qdisc fifo --limit 500 --direction down --bulk-size cont --dest hDst --run 3 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[108/255] code/run_trial.py --qdisc codel --limit 20 --direction down --bulk-size cont --dest hDst --run 3 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[109/255] code/run_trial.py --qdisc codel --limit 50 --direction down --bulk-size cont --dest hDst --run 3 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[110/255] code/run_trial.py --qdisc codel --limit 100 --direction down --bulk-size cont --dest hDst --run 3 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[111/255] code/run_trial.py --qdisc codel --limit 200 --direction down --bulk-size cont --dest hDst --run 3 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[112/255] code/run_trial.py --qdisc codel --limit 500 --direction down --bulk-size cont --dest hDst --run 3 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[113/255] code/run_trial.py --qdisc fq_codel --limit 20 --direction down --bulk-size cont --dest hDst --run 3 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[114/255] code/run_trial.py --qdisc fq_codel --limit 50 --direction down --bulk-size cont --dest hDst --run 3 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[115/255] code/run_trial.py --qdisc fq_codel --limit 100 --direction down --bulk-size cont --dest hDst --run 3 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[116/255] code/run_trial.py --qdisc fq_codel --limit 200 --direction down --bulk-size cont --dest hDst --run 3 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[117/255] code/run_trial.py --qdisc fq_codel --limit 500 --direction down --bulk-size cont --dest hDst --run 3 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[118/255] code/run_trial.py --qdisc fifo --limit 100 --direction up --bulk-size cont --dest hDst --run 3 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[119/255] code/run_trial.py --qdisc fifo --limit 100 --direction both --bulk-size cont --dest hDst --run 3 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[120/255] code/run_trial.py --qdisc fifo --limit 500 --direction up --bulk-size cont --dest hDst --run 3 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[121/255] code/run_trial.py --qdisc fifo --limit 500 --direction both --bulk-size cont --dest hDst --run 3 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[122/255] code/run_trial.py --qdisc codel --limit 100 --direction up --bulk-size cont --dest hDst --run 3 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[123/255] code/run_trial.py --qdisc codel --limit 100 --direction both --bulk-size cont --dest hDst --run 3 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[124/255] code/run_trial.py --qdisc codel --limit 500 --direction up --bulk-size cont --dest hDst --run 3 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[125/255] code/run_trial.py --qdisc codel --limit 500 --direction both --bulk-size cont --dest hDst --run 3 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[126/255] code/run_trial.py --qdisc fq_codel --limit 100 --direction up --bulk-size cont --dest hDst --run 3 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[127/255] code/run_trial.py --qdisc fq_codel --limit 100 --direction both --bulk-size cont --dest hDst --run 3 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[128/255] code/run_trial.py --qdisc fq_codel --limit 500 --direction up --bulk-size cont --dest hDst --run 3 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[129/255] code/run_trial.py --qdisc fq_codel --limit 500 --direction both --bulk-size cont --dest hDst --run 3 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[130/255] code/run_trial.py --qdisc fifo --limit 100 --direction down --bulk-size 1M --dest hDst --run 3 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[131/255] code/run_trial.py --qdisc fifo --limit 100 --direction down --bulk-size 10M --dest hDst --run 3 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[132/255] code/run_trial.py --qdisc fifo --limit 100 --direction down --bulk-size 100M --dest hDst --run 3 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[133/255] code/run_trial.py --qdisc codel --limit 100 --direction down --bulk-size 1M --dest hDst --run 3 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[134/255] code/run_trial.py --qdisc codel --limit 100 --direction down --bulk-size 10M --dest hDst --run 3 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[135/255] code/run_trial.py --qdisc codel --limit 100 --direction down --bulk-size 100M --dest hDst --run 3 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[136/255] code/run_trial.py --qdisc fq_codel --limit 100 --direction down --bulk-size 1M --dest hDst --run 3 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[137/255] code/run_trial.py --qdisc fq_codel --limit 100 --direction down --bulk-size 10M --dest hDst --run 3 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[138/255] code/run_trial.py --qdisc fq_codel --limit 100 --direction down --bulk-size 100M --dest hDst --run 3 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[139/255] code/run_trial.py --qdisc fifo --limit 500 --direction down --bulk-size cont --dest hSink --run 3 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[140/255] code/run_trial.py --qdisc fifo --limit 500 --direction down --bulk-size cont --dest hLocal --run 3 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[141/255] code/run_trial.py --qdisc codel --limit 500 --direction down --bulk-size cont --dest hSink --run 3 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[142/255] code/run_trial.py --qdisc codel --limit 500 --direction down --bulk-size cont --dest hLocal --run 3 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[143/255] code/run_trial.py --qdisc fq_codel --limit 500 --direction down --bulk-size cont --dest hSink --run 3 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[144/255] code/run_trial.py --qdisc fq_codel --limit 500 --direction down --bulk-size cont --dest hLocal --run 3 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[145/255] code/run_trial.py --qdisc fifo --limit 100 --direction down --bulk-size cont --dest hDst --run 3 --fct-sizes 1000 --duration 60 --outdir data/run2
+[146/255] code/run_trial.py --qdisc fifo --limit 100 --direction down --bulk-size cont --dest hDst --run 3 --fct-sizes 10000 --duration 60 --outdir data/run2
+[147/255] code/run_trial.py --qdisc fifo --limit 500 --direction down --bulk-size cont --dest hDst --run 3 --fct-sizes 1000 --duration 60 --outdir data/run2
+[148/255] code/run_trial.py --qdisc fifo --limit 500 --direction down --bulk-size cont --dest hDst --run 3 --fct-sizes 10000 --duration 60 --outdir data/run2
+[149/255] code/run_trial.py --qdisc fq_codel --limit 100 --direction down --bulk-size cont --dest hDst --run 3 --fct-sizes 1000 --duration 60 --outdir data/run2
+[150/255] code/run_trial.py --qdisc fq_codel --limit 100 --direction down --bulk-size cont --dest hDst --run 3 --fct-sizes 10000 --duration 60 --outdir data/run2
+[151/255] code/run_trial.py --qdisc fq_codel --limit 500 --direction down --bulk-size cont --dest hDst --run 3 --fct-sizes 1000 --duration 60 --outdir data/run2
+[152/255] code/run_trial.py --qdisc fq_codel --limit 500 --direction down --bulk-size cont --dest hDst --run 3 --fct-sizes 10000 --duration 60 --outdir data/run2
+[153/255] code/run_trial.py --qdisc fifo --limit 100 --direction none --bulk-size cont --dest hDst --run 3 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[154/255] code/run_trial.py --qdisc fifo --limit 100 --direction none --bulk-size cont --dest hDst --run 4 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[155/255] code/run_trial.py --qdisc fq_codel --limit 500 --direction down --bulk-size cont --dest hDst --run 4 --fct-sizes 10000 --duration 60 --outdir data/run2
+[156/255] code/run_trial.py --qdisc fq_codel --limit 500 --direction down --bulk-size cont --dest hDst --run 4 --fct-sizes 1000 --duration 60 --outdir data/run2Saving to data/run2/fq_codel_L500_down_cont_hDst_f1000_r4
+Done
+Saving to data/run2/fq_codel_L100_down_cont_hDst_f10000_r4
+Done
+Saving to data/run2/fq_codel_L100_down_cont_hDst_f1000_r4
+Done
+Saving to data/run2/fifo_L500_down_cont_hDst_f10000_r4
+Done
+Saving to data/run2/fifo_L500_down_cont_hDst_f1000_r4
+Done
+Saving to data/run2/fifo_L100_down_cont_hDst_f10000_r4
+Done
+Saving to data/run2/fifo_L100_down_cont_hDst_f1000_r4
+Done
+Saving to data/run2/fq_codel_L500_down_cont_hLocal_f10-100_r4
+Done
+Saving to data/run2/fq_codel_L500_down_cont_hSink_f10-100_r4
+Done
+Saving to data/run2/codel_L500_down_cont_hLocal_f10-100_r4
+Done
+Saving to data/run2/codel_L500_down_cont_hSink_f10-100_r4
+Done
+Saving to data/run2/fifo_L500_down_cont_hLocal_f10-100_r4
+Done
+Saving to data/run2/fifo_L500_down_cont_hSink_f10-100_r4
+Done
+Saving to data/run2/fq_codel_L100_down_100M_hDst_f10-100_r4
+Done
+Saving to data/run2/fq_codel_L100_down_10M_hDst_f10-100_r4
+Done
+Saving to data/run2/fq_codel_L100_down_1M_hDst_f10-100_r4
+Done
+Saving to data/run2/codel_L100_down_100M_hDst_f10-100_r4
+Done
+Saving to data/run2/codel_L100_down_10M_hDst_f10-100_r4
+Done
+Saving to data/run2/codel_L100_down_1M_hDst_f10-100_r4
+Done
+Saving to data/run2/fifo_L100_down_100M_hDst_f10-100_r4
+Done
+Saving to data/run2/fifo_L100_down_10M_hDst_f10-100_r4
+Done
+Saving to data/run2/fifo_L100_down_1M_hDst_f10-100_r4
+Done
+Saving to data/run2/fq_codel_L500_both_cont_hDst_f10-100_r4
+Done
+Saving to data/run2/fq_codel_L500_up_cont_hDst_f10-100_r4
+Done
+Saving to data/run2/fq_codel_L100_both_cont_hDst_f10-100_r4
+Done
+Saving to data/run2/fq_codel_L100_up_cont_hDst_f10-100_r4
+Done
+Saving to data/run2/codel_L500_both_cont_hDst_f10-100_r4
+Done
+Saving to data/run2/codel_L500_up_cont_hDst_f10-100_r4
+Done
+Saving to data/run2/codel_L100_both_cont_hDst_f10-100_r4
+Done
+Saving to data/run2/codel_L100_up_cont_hDst_f10-100_r4
+Done
+Saving to data/run2/fifo_L500_both_cont_hDst_f10-100_r4
+Done
+Saving to data/run2/fifo_L500_up_cont_hDst_f10-100_r4
+Done
+Saving to data/run2/fifo_L100_both_cont_hDst_f10-100_r4
+Done
+Saving to data/run2/fifo_L100_up_cont_hDst_f10-100_r4
+Done
+Saving to data/run2/fq_codel_L500_down_cont_hDst_f10-100_r4
+Done
+Saving to data/run2/fq_codel_L200_down_cont_hDst_f10-100_r4
+Done
+Saving to data/run2/fq_codel_L100_down_cont_hDst_f10-100_r4
+Done
+Saving to data/run2/fq_codel_L50_down_cont_hDst_f10-100_r4
+Done
+Saving to data/run2/fq_codel_L20_down_cont_hDst_f10-100_r4
+Done
+Saving to data/run2/codel_L500_down_cont_hDst_f10-100_r4
+Done
+Saving to data/run2/codel_L200_down_cont_hDst_f10-100_r4
+Done
+Saving to data/run2/codel_L100_down_cont_hDst_f10-100_r4
+Done
+Saving to data/run2/codel_L50_down_cont_hDst_f10-100_r4
+Done
+Saving to data/run2/codel_L20_down_cont_hDst_f10-100_r4
+Done
+Saving to data/run2/fifo_L500_down_cont_hDst_f10-100_r4
+Done
+Saving to data/run2/fifo_L200_down_cont_hDst_f10-100_r4
+Done
+Saving to data/run2/fifo_L100_down_cont_hDst_f10-100_r4
+Done
+Saving to data/run2/fifo_L50_down_cont_hDst_f10-100_r4
+Done
+Saving to data/run2/fifo_L20_down_cont_hDst_f10-100_r4
+Done
+Saving to data/run2/fifo_L20_down_cont_hDst_f10-100_r5
+Done
+Saving to data/run2/fifo_L50_down_cont_hDst_f10-100_r5
+Done
+Saving to data/run2/fifo_L100_down_cont_hDst_f10-100_r5
+Done
+
+[157/255] code/run_trial.py --qdisc fq_codel --limit 100 --direction down --bulk-size cont --dest hDst --run 4 --fct-sizes 10000 --duration 60 --outdir data/run2
+[158/255] code/run_trial.py --qdisc fq_codel --limit 100 --direction down --bulk-size cont --dest hDst --run 4 --fct-sizes 1000 --duration 60 --outdir data/run2
+[159/255] code/run_trial.py --qdisc fifo --limit 500 --direction down --bulk-size cont --dest hDst --run 4 --fct-sizes 10000 --duration 60 --outdir data/run2
+[160/255] code/run_trial.py --qdisc fifo --limit 500 --direction down --bulk-size cont --dest hDst --run 4 --fct-sizes 1000 --duration 60 --outdir data/run2
+[161/255] code/run_trial.py --qdisc fifo --limit 100 --direction down --bulk-size cont --dest hDst --run 4 --fct-sizes 10000 --duration 60 --outdir data/run2
+[162/255] code/run_trial.py --qdisc fifo --limit 100 --direction down --bulk-size cont --dest hDst --run 4 --fct-sizes 1000 --duration 60 --outdir data/run2
+[163/255] code/run_trial.py --qdisc fq_codel --limit 500 --direction down --bulk-size cont --dest hLocal --run 4 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[164/255] code/run_trial.py --qdisc fq_codel --limit 500 --direction down --bulk-size cont --dest hSink --run 4 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[165/255] code/run_trial.py --qdisc codel --limit 500 --direction down --bulk-size cont --dest hLocal --run 4 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[166/255] code/run_trial.py --qdisc codel --limit 500 --direction down --bulk-size cont --dest hSink --run 4 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[167/255] code/run_trial.py --qdisc fifo --limit 500 --direction down --bulk-size cont --dest hLocal --run 4 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[168/255] code/run_trial.py --qdisc fifo --limit 500 --direction down --bulk-size cont --dest hSink --run 4 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[169/255] code/run_trial.py --qdisc fq_codel --limit 100 --direction down --bulk-size 100M --dest hDst --run 4 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[170/255] code/run_trial.py --qdisc fq_codel --limit 100 --direction down --bulk-size 10M --dest hDst --run 4 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[171/255] code/run_trial.py --qdisc fq_codel --limit 100 --direction down --bulk-size 1M --dest hDst --run 4 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[172/255] code/run_trial.py --qdisc codel --limit 100 --direction down --bulk-size 100M --dest hDst --run 4 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[173/255] code/run_trial.py --qdisc codel --limit 100 --direction down --bulk-size 10M --dest hDst --run 4 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[174/255] code/run_trial.py --qdisc codel --limit 100 --direction down --bulk-size 1M --dest hDst --run 4 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[175/255] code/run_trial.py --qdisc fifo --limit 100 --direction down --bulk-size 100M --dest hDst --run 4 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[176/255] code/run_trial.py --qdisc fifo --limit 100 --direction down --bulk-size 10M --dest hDst --run 4 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[177/255] code/run_trial.py --qdisc fifo --limit 100 --direction down --bulk-size 1M --dest hDst --run 4 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[178/255] code/run_trial.py --qdisc fq_codel --limit 500 --direction both --bulk-size cont --dest hDst --run 4 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[179/255] code/run_trial.py --qdisc fq_codel --limit 500 --direction up --bulk-size cont --dest hDst --run 4 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[180/255] code/run_trial.py --qdisc fq_codel --limit 100 --direction both --bulk-size cont --dest hDst --run 4 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[181/255] code/run_trial.py --qdisc fq_codel --limit 100 --direction up --bulk-size cont --dest hDst --run 4 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[182/255] code/run_trial.py --qdisc codel --limit 500 --direction both --bulk-size cont --dest hDst --run 4 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[183/255] code/run_trial.py --qdisc codel --limit 500 --direction up --bulk-size cont --dest hDst --run 4 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[184/255] code/run_trial.py --qdisc codel --limit 100 --direction both --bulk-size cont --dest hDst --run 4 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[185/255] code/run_trial.py --qdisc codel --limit 100 --direction up --bulk-size cont --dest hDst --run 4 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[186/255] code/run_trial.py --qdisc fifo --limit 500 --direction both --bulk-size cont --dest hDst --run 4 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[187/255] code/run_trial.py --qdisc fifo --limit 500 --direction up --bulk-size cont --dest hDst --run 4 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[188/255] code/run_trial.py --qdisc fifo --limit 100 --direction both --bulk-size cont --dest hDst --run 4 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[189/255] code/run_trial.py --qdisc fifo --limit 100 --direction up --bulk-size cont --dest hDst --run 4 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[190/255] code/run_trial.py --qdisc fq_codel --limit 500 --direction down --bulk-size cont --dest hDst --run 4 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[191/255] code/run_trial.py --qdisc fq_codel --limit 200 --direction down --bulk-size cont --dest hDst --run 4 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[192/255] code/run_trial.py --qdisc fq_codel --limit 100 --direction down --bulk-size cont --dest hDst --run 4 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[193/255] code/run_trial.py --qdisc fq_codel --limit 50 --direction down --bulk-size cont --dest hDst --run 4 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[194/255] code/run_trial.py --qdisc fq_codel --limit 20 --direction down --bulk-size cont --dest hDst --run 4 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[195/255] code/run_trial.py --qdisc codel --limit 500 --direction down --bulk-size cont --dest hDst --run 4 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[196/255] code/run_trial.py --qdisc codel --limit 200 --direction down --bulk-size cont --dest hDst --run 4 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[197/255] code/run_trial.py --qdisc codel --limit 100 --direction down --bulk-size cont --dest hDst --run 4 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[198/255] code/run_trial.py --qdisc codel --limit 50 --direction down --bulk-size cont --dest hDst --run 4 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[199/255] code/run_trial.py --qdisc codel --limit 20 --direction down --bulk-size cont --dest hDst --run 4 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[200/255] code/run_trial.py --qdisc fifo --limit 500 --direction down --bulk-size cont --dest hDst --run 4 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[201/255] code/run_trial.py --qdisc fifo --limit 200 --direction down --bulk-size cont --dest hDst --run 4 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[202/255] code/run_trial.py --qdisc fifo --limit 100 --direction down --bulk-size cont --dest hDst --run 4 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[203/255] code/run_trial.py --qdisc fifo --limit 50 --direction down --bulk-size cont --dest hDst --run 4 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[204/255] code/run_trial.py --qdisc fifo --limit 20 --direction down --bulk-size cont --dest hDst --run 4 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[205/255] code/run_trial.py --qdisc fifo --limit 20 --direction down --bulk-size cont --dest hDst --run 5 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[206/255] code/run_trial.py --qdisc fifo --limit 50 --direction down --bulk-size cont --dest hDst --run 5 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[207/255] code/run_trial.py --qdisc fifo --limit 100 --direction down --bulk-size cont --dest hDst --run 5 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[208/255] code/run_trial.py --qdisc fifo --limit 200 --direction down --bulk-size cont --dest hDst --run 5 --fct-sizes 10,100 --duration 30 --outdir data/run2Saving to data/run2/fifo_L200_down_cont_hDst_f10-100_r5
+Done
+Saving to data/run2/fifo_L500_down_cont_hDst_f10-100_r5
+Done
+Saving to data/run2/codel_L20_down_cont_hDst_f10-100_r5
+Done
+Saving to data/run2/codel_L50_down_cont_hDst_f10-100_r5
+Done
+Saving to data/run2/codel_L100_down_cont_hDst_f10-100_r5
+Done
+Saving to data/run2/codel_L200_down_cont_hDst_f10-100_r5
+Done
+Saving to data/run2/codel_L500_down_cont_hDst_f10-100_r5
+Done
+Saving to data/run2/fq_codel_L20_down_cont_hDst_f10-100_r5
+Done
+Saving to data/run2/fq_codel_L50_down_cont_hDst_f10-100_r5
+Done
+Saving to data/run2/fq_codel_L100_down_cont_hDst_f10-100_r5
+Done
+Saving to data/run2/fq_codel_L200_down_cont_hDst_f10-100_r5
+Done
+Saving to data/run2/fq_codel_L500_down_cont_hDst_f10-100_r5
+Done
+Saving to data/run2/fifo_L100_up_cont_hDst_f10-100_r5
+Done
+Saving to data/run2/fifo_L100_both_cont_hDst_f10-100_r5
+Done
+Saving to data/run2/fifo_L500_up_cont_hDst_f10-100_r5
+Done
+Saving to data/run2/fifo_L500_both_cont_hDst_f10-100_r5
+Done
+Saving to data/run2/codel_L100_up_cont_hDst_f10-100_r5
+Done
+Saving to data/run2/codel_L100_both_cont_hDst_f10-100_r5
+Done
+Saving to data/run2/codel_L500_up_cont_hDst_f10-100_r5
+Done
+Saving to data/run2/codel_L500_both_cont_hDst_f10-100_r5
+Done
+Saving to data/run2/fq_codel_L100_up_cont_hDst_f10-100_r5
+Done
+Saving to data/run2/fq_codel_L100_both_cont_hDst_f10-100_r5
+Done
+Saving to data/run2/fq_codel_L500_up_cont_hDst_f10-100_r5
+Done
+Saving to data/run2/fq_codel_L500_both_cont_hDst_f10-100_r5
+Done
+Saving to data/run2/fifo_L100_down_1M_hDst_f10-100_r5
+Done
+Saving to data/run2/fifo_L100_down_10M_hDst_f10-100_r5
+Done
+Saving to data/run2/fifo_L100_down_100M_hDst_f10-100_r5
+Done
+Saving to data/run2/codel_L100_down_1M_hDst_f10-100_r5
+Done
+Saving to data/run2/codel_L100_down_10M_hDst_f10-100_r5
+Done
+Saving to data/run2/codel_L100_down_100M_hDst_f10-100_r5
+Done
+Saving to data/run2/fq_codel_L100_down_1M_hDst_f10-100_r5
+Done
+Saving to data/run2/fq_codel_L100_down_10M_hDst_f10-100_r5
+Done
+Saving to data/run2/fq_codel_L100_down_100M_hDst_f10-100_r5
+Done
+Saving to data/run2/fifo_L500_down_cont_hSink_f10-100_r5
+Done
+Saving to data/run2/fifo_L500_down_cont_hLocal_f10-100_r5
+Done
+Saving to data/run2/codel_L500_down_cont_hSink_f10-100_r5
+Done
+Saving to data/run2/codel_L500_down_cont_hLocal_f10-100_r5
+Done
+Saving to data/run2/fq_codel_L500_down_cont_hSink_f10-100_r5
+Done
+Saving to data/run2/fq_codel_L500_down_cont_hLocal_f10-100_r5
+Done
+Saving to data/run2/fifo_L100_down_cont_hDst_f1000_r5
+Done
+Saving to data/run2/fifo_L100_down_cont_hDst_f10000_r5
+Done
+Saving to data/run2/fifo_L500_down_cont_hDst_f1000_r5
+Done
+Saving to data/run2/fifo_L500_down_cont_hDst_f10000_r5
+Done
+Saving to data/run2/fq_codel_L100_down_cont_hDst_f1000_r5
+Done
+Saving to data/run2/fq_codel_L100_down_cont_hDst_f10000_r5
+Done
+Saving to data/run2/fq_codel_L500_down_cont_hDst_f1000_r5
+Done
+Saving to data/run2/fq_codel_L500_down_cont_hDst_f10000_r5
+Done
+Saving to data/run2/fifo_L100_none_cont_hDst_f10-100_r5
+Done
+
+[209/255] code/run_trial.py --qdisc fifo --limit 500 --direction down --bulk-size cont --dest hDst --run 5 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[210/255] code/run_trial.py --qdisc codel --limit 20 --direction down --bulk-size cont --dest hDst --run 5 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[211/255] code/run_trial.py --qdisc codel --limit 50 --direction down --bulk-size cont --dest hDst --run 5 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[212/255] code/run_trial.py --qdisc codel --limit 100 --direction down --bulk-size cont --dest hDst --run 5 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[213/255] code/run_trial.py --qdisc codel --limit 200 --direction down --bulk-size cont --dest hDst --run 5 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[214/255] code/run_trial.py --qdisc codel --limit 500 --direction down --bulk-size cont --dest hDst --run 5 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[215/255] code/run_trial.py --qdisc fq_codel --limit 20 --direction down --bulk-size cont --dest hDst --run 5 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[216/255] code/run_trial.py --qdisc fq_codel --limit 50 --direction down --bulk-size cont --dest hDst --run 5 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[217/255] code/run_trial.py --qdisc fq_codel --limit 100 --direction down --bulk-size cont --dest hDst --run 5 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[218/255] code/run_trial.py --qdisc fq_codel --limit 200 --direction down --bulk-size cont --dest hDst --run 5 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[219/255] code/run_trial.py --qdisc fq_codel --limit 500 --direction down --bulk-size cont --dest hDst --run 5 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[220/255] code/run_trial.py --qdisc fifo --limit 100 --direction up --bulk-size cont --dest hDst --run 5 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[221/255] code/run_trial.py --qdisc fifo --limit 100 --direction both --bulk-size cont --dest hDst --run 5 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[222/255] code/run_trial.py --qdisc fifo --limit 500 --direction up --bulk-size cont --dest hDst --run 5 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[223/255] code/run_trial.py --qdisc fifo --limit 500 --direction both --bulk-size cont --dest hDst --run 5 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[224/255] code/run_trial.py --qdisc codel --limit 100 --direction up --bulk-size cont --dest hDst --run 5 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[225/255] code/run_trial.py --qdisc codel --limit 100 --direction both --bulk-size cont --dest hDst --run 5 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[226/255] code/run_trial.py --qdisc codel --limit 500 --direction up --bulk-size cont --dest hDst --run 5 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[227/255] code/run_trial.py --qdisc codel --limit 500 --direction both --bulk-size cont --dest hDst --run 5 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[228/255] code/run_trial.py --qdisc fq_codel --limit 100 --direction up --bulk-size cont --dest hDst --run 5 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[229/255] code/run_trial.py --qdisc fq_codel --limit 100 --direction both --bulk-size cont --dest hDst --run 5 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[230/255] code/run_trial.py --qdisc fq_codel --limit 500 --direction up --bulk-size cont --dest hDst --run 5 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[231/255] code/run_trial.py --qdisc fq_codel --limit 500 --direction both --bulk-size cont --dest hDst --run 5 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[232/255] code/run_trial.py --qdisc fifo --limit 100 --direction down --bulk-size 1M --dest hDst --run 5 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[233/255] code/run_trial.py --qdisc fifo --limit 100 --direction down --bulk-size 10M --dest hDst --run 5 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[234/255] code/run_trial.py --qdisc fifo --limit 100 --direction down --bulk-size 100M --dest hDst --run 5 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[235/255] code/run_trial.py --qdisc codel --limit 100 --direction down --bulk-size 1M --dest hDst --run 5 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[236/255] code/run_trial.py --qdisc codel --limit 100 --direction down --bulk-size 10M --dest hDst --run 5 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[237/255] code/run_trial.py --qdisc codel --limit 100 --direction down --bulk-size 100M --dest hDst --run 5 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[238/255] code/run_trial.py --qdisc fq_codel --limit 100 --direction down --bulk-size 1M --dest hDst --run 5 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[239/255] code/run_trial.py --qdisc fq_codel --limit 100 --direction down --bulk-size 10M --dest hDst --run 5 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[240/255] code/run_trial.py --qdisc fq_codel --limit 100 --direction down --bulk-size 100M --dest hDst --run 5 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[241/255] code/run_trial.py --qdisc fifo --limit 500 --direction down --bulk-size cont --dest hSink --run 5 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[242/255] code/run_trial.py --qdisc fifo --limit 500 --direction down --bulk-size cont --dest hLocal --run 5 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[243/255] code/run_trial.py --qdisc codel --limit 500 --direction down --bulk-size cont --dest hSink --run 5 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[244/255] code/run_trial.py --qdisc codel --limit 500 --direction down --bulk-size cont --dest hLocal --run 5 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[245/255] code/run_trial.py --qdisc fq_codel --limit 500 --direction down --bulk-size cont --dest hSink --run 5 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[246/255] code/run_trial.py --qdisc fq_codel --limit 500 --direction down --bulk-size cont --dest hLocal --run 5 --fct-sizes 10,100 --duration 30 --outdir data/run2
+[247/255] code/run_trial.py --qdisc fifo --limit 100 --direction down --bulk-size cont --dest hDst --run 5 --fct-sizes 1000 --duration 60 --outdir data/run2
+[248/255] code/run_trial.py --qdisc fifo --limit 100 --direction down --bulk-size cont --dest hDst --run 5 --fct-sizes 10000 --duration 60 --outdir data/run2
+[249/255] code/run_trial.py --qdisc fifo --limit 500 --direction down --bulk-size cont --dest hDst --run 5 --fct-sizes 1000 --duration 60 --outdir data/run2
+[250/255] code/run_trial.py --qdisc fifo --limit 500 --direction down --bulk-size cont --dest hDst --run 5 --fct-sizes 10000 --duration 60 --outdir data/run2
+[251/255] code/run_trial.py --qdisc fq_codel --limit 100 --direction down --bulk-size cont --dest hDst --run 5 --fct-sizes 1000 --duration 60 --outdir data/run2
+[252/255] code/run_trial.py --qdisc fq_codel --limit 100 --direction down --bulk-size cont --dest hDst --run 5 --fct-sizes 10000 --duration 60 --outdir data/run2
+[253/255] code/run_trial.py --qdisc fq_codel --limit 500 --direction down --bulk-size cont --dest hDst --run 5 --fct-sizes 1000 --duration 60 --outdir data/run2
+[254/255] code/run_trial.py --qdisc fq_codel --limit 500 --direction down --bulk-size cont --dest hDst --run 5 --fct-sizes 10000 --duration 60 --outdir data/run2
+[255/255] code/run_trial.py --qdisc fifo --limit 100 --direction none --bulk-size cont --dest hDst --run 5 --fct-sizes 10,100 --duration 30 --outdir data/run2
