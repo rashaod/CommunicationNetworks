@@ -179,8 +179,8 @@ def main():
                   "hLocal": "hLocal\n(does not cross the link)"})
     ax.set_ylabel("ping RTT to hDst, median (ms)"); ax.legend(loc="upper right")
     ax.set_title("E4  The shared link causes the delay, not the shared computer")
-    save(fig, out, "e4_destination.png", "Limit 500. hLocal's unshaped transfer overloaded the "
-         "VM's CPU (VM freezes), so its trials have fewer ping samples.")
+    save(fig, out, "e4_destination.png", "Limit 500. hLocal's transfer is capped at 10 Mbps on its own "
+         "link (r1-eth3), so it is just as heavy but never enters the bottleneck queue.")
 
     # ---- E5: big flows -----------------------------------------------------------------
     e5 = d[d.probe_sizes.isin(["1000", "10000"])].copy()
@@ -216,7 +216,7 @@ def main():
     ax.set_xlabel("bottleneck speed set in tc"); ax.set_ylabel("ping RTT during download, median (ms)")
     ax.set_title("E6  Halving the speed doubles FIFO's delay; FQ-CoDel stays near 1 ms")
     save(fig, out, "e6_link_speed.png", "Limit 500. FIFO's delay matches the set speed, so the queue drained at that rate, "
-         "although iperf3 goodput was lower (about 3.5 / 7.5 / 13 Mbps).")
+         "although iperf3 goodput was lower (about 2–4 / 7.5 / 13 Mbps).")
 
     # ---- summary table ---------------------------------------------------------------------
     keys = ["qdisc", "limit", "direction", "bulk", "dest", "probe_sizes", "rate_mbit"]

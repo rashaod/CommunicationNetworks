@@ -134,7 +134,13 @@ def parse_trial(d: Path):
         # goodput and transfer time include the frozen seconds, so they only count when
         # the VM did not freeze during the transfer
         row["timing_ok"] = fb < 1.0
-    win = [p for p in pings if w0 <= p[0] <= w1]
+    # a ping that was in flight during a freeze carries the frozen seconds in its RTT:
+    # it was sent at (reply time - RTT), so drop it if that interval overlaps a freeze
+    def in_freeze(p):
+        sent = p[0] - p[2] / 1000
+        return any(sent < fz1 and p[0] > fz0 for fz0, fz1 in freezes)
+    row["pings_frozen"] = sum(in_freeze(p) for p in pings)
+    win = [p for p in pings if w0 <= p[0] <= w1 and not in_freeze(p)]
     rtts = [p[2] for p in win]
     row["rtt_n"] = len(rtts)
     row["rtt_median_ms"] = pct(rtts, 50)
