@@ -1,15 +1,15 @@
 ### down (r1-eth1)
 qdisc htb 1: root refcnt 3 r2q 10 default 0x10 direct_packets_stat 0 direct_qlen 1000
- Sent 2073582 bytes 1582 pkt (dropped 0, overlimits 1169 requeues 0) 
+ Sent 2899547 bytes 2252 pkt (dropped 0, overlimits 1827 requeues 0) 
  backlog 0b 0p requeues 0
 qdisc pfifo 10: parent 1:10 limit 100p
- Sent 2073582 bytes 1582 pkt (dropped 0, overlimits 0 requeues 0) 
+ Sent 2899547 bytes 2252 pkt (dropped 0, overlimits 0 requeues 0) 
  backlog 0b 0p requeues 0
 
 ### up (r2-eth0)
 qdisc htb 1: root refcnt 3 r2q 10 default 0x10 direct_packets_stat 0 direct_qlen 1000
- Sent 83071 bytes 1163 pkt (dropped 0, overlimits 0 requeues 0) 
+ Sent 129829 bytes 1811 pkt (dropped 0, overlimits 0 requeues 0) 
  backlog 0b 0p requeues 0
 qdisc pfifo 10: parent 1:10 limit 100p
- Sent 83071 bytes 1163 pkt (dropped 0, overlimits 0 requeues 0) 
+ Sent 129829 bytes 1811 pkt (dropped 0, overlimits 0 requeues 0) 
  backlog 0b 0p requeues 0

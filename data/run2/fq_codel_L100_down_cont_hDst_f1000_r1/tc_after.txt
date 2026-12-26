@@ -1,19 +1,19 @@
 ### down (r1-eth1)
 qdisc htb 1: root refcnt 3 r2q 10 default 0x10 direct_packets_stat 0 direct_qlen 1000
- Sent 54970130 bytes 36730 pkt (dropped 1256, overlimits 33022 requeues 0) 
+ Sent 72935837 bytes 48663 pkt (dropped 1451, overlimits 46392 requeues 0) 
  backlog 0b 0p requeues 0
 qdisc fq_codel 10: parent 1:10 limit 100p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64 
- Sent 54970130 bytes 36730 pkt (dropped 1256, overlimits 0 requeues 0) 
+ Sent 72935837 bytes 48663 pkt (dropped 1451, overlimits 0 requeues 0) 
  backlog 0b 0p requeues 0
-  maxpacket 1514 drop_overlimit 0 new_flow_count 369 ecn_mark 0
+  maxpacket 1514 drop_overlimit 0 new_flow_count 433 ecn_mark 0
   new_flows_len 1 old_flows_len 1
 
 ### up (r2-eth0)
 qdisc htb 1: root refcnt 3 r2q 10 default 0x10 direct_packets_stat 0 direct_qlen 1000
- Sent 1833341 bytes 26163 pkt (dropped 0, overlimits 0 requeues 0) 
+ Sent 2370712 bytes 33927 pkt (dropped 0, overlimits 0 requeues 0) 
  backlog 0b 0p requeues 0
 qdisc fq_codel 10: parent 1:10 limit 100p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64 
- Sent 1833341 bytes 26163 pkt (dropped 0, overlimits 0 requeues 0) 
+ Sent 2370712 bytes 33927 pkt (dropped 0, overlimits 0 requeues 0) 
  backlog 0b 0p requeues 0
-  maxpacket 393 drop_overlimit 0 new_flow_count 7084 ecn_mark 0
-  new_flows_len 1 old_flows_len 1
+  maxpacket 392 drop_overlimit 0 new_flow_count 9267 ecn_mark 0
+  new_flows_len 0 old_flows_len 2

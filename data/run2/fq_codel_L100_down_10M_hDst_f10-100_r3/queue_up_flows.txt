@@ -1,398 +1,346 @@
-### t=0.000
-class fq_codel 10:19c parent 10: 
+### t=0.007
+class fq_codel 10:f8 parent 10: 
+ (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+  deficit 1428 count 0 lastcount 0 ldelay 2us
+
+### t=1.015
+class fq_codel 10:3e6 parent 10: 
+ (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+  deficit 1444 count 0 lastcount 0 ldelay 0us
+
+### t=2.020
+class fq_codel 10:134 parent 10: 
  (dropped 0, overlimits 0 requeues 0) 
  backlog 0b 0p requeues 0
   deficit 1424 count 0 lastcount 0 ldelay 2us
 
-### t=1.027
-class fq_codel 10:3c5 parent 10: 
- (dropped 0, overlimits 0 requeues 0) 
- backlog 0b 0p requeues 0
-  deficit 1424 count 0 lastcount 0 ldelay 1us
-
-### t=2.014
-class fq_codel 10:3c5 parent 10: 
- (dropped 0, overlimits 0 requeues 0) 
- backlog 0b 0p requeues 0
-  deficit 1424 count 0 lastcount 0 ldelay 1us
-
-### t=3.079
-class fq_codel 10:13c parent 10: 
+### t=3.027
+class fq_codel 10:1b7 parent 10: 
  (dropped 0, overlimits 0 requeues 0) 
  backlog 0b 0p requeues 0
   deficit 1416 count 0 lastcount 0 ldelay 0us
 
-### t=4.013
-class fq_codel 10:13c parent 10: 
+### t=4.034
+class fq_codel 10:1b7 parent 10: 
+ (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+  deficit 926 count 0 lastcount 0 ldelay 0us
+
+### t=5.044
+class fq_codel 10:1b7 parent 10: 
  (dropped 0, overlimits 0 requeues 0) 
  backlog 0b 0p requeues 0
   deficit 1024 count 0 lastcount 0 ldelay 1us
 
-### t=5.061
-class fq_codel 10:13c parent 10: 
+### t=6.052
+class fq_codel 10:1b7 parent 10: 
  (dropped 0, overlimits 0 requeues 0) 
  backlog 0b 0p requeues 0
-  deficit 1318 count 0 lastcount 0 ldelay 0us
+  deficit 632 count 0 lastcount 0 ldelay 1us
 
-### t=6.069
-class fq_codel 10:13c parent 10: 
+### t=7.061
+class fq_codel 10:1b7 parent 10: 
  (dropped 0, overlimits 0 requeues 0) 
  backlog 0b 0p requeues 0
-  deficit 926 count 0 lastcount 0 ldelay 0us
+  deficit 142 count 0 lastcount 0 ldelay 0us
 
-### t=7.197
-class fq_codel 10:13c parent 10: 
+### t=8.065
+class fq_codel 10:2f7 parent 10: 
  (dropped 0, overlimits 0 requeues 0) 
  backlog 0b 0p requeues 0
-  deficit 338 count 0 lastcount 0 ldelay 1us
+  deficit 1448 count 0 lastcount 0 ldelay 0us
+class fq_codel 10:375 parent 10: 
+ (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+  deficit 1316 count 0 lastcount 0 ldelay 0us
 
-### t=8.007
-class fq_codel 10:295 parent 10: 
+### t=9.069
+class fq_codel 10:213 parent 10: 
  (dropped 0, overlimits 0 requeues 0) 
  backlog 0b 0p requeues 0
-  deficit 1304 count 0 lastcount 0 ldelay 1us
+  deficit 1316 count 0 lastcount 0 ldelay 0us
+class fq_codel 10:2f7 parent 10: 
+ (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+  deficit 1436 count 0 lastcount 0 ldelay 0us
 
-### t=9.030
-class fq_codel 10:295 parent 10: 
+### t=10.076
+class fq_codel 10:2f7 parent 10: 
  (dropped 0, overlimits 0 requeues 0) 
  backlog 0b 0p requeues 0
-  deficit 1264 count 0 lastcount 0 ldelay 0us
+  deficit 854 count 0 lastcount 0 ldelay 1us
 
-### t=10.059
-class fq_codel 10:295 parent 10: 
+### t=11.082
+class fq_codel 10:2f7 parent 10: 
  (dropped 0, overlimits 0 requeues 0) 
  backlog 0b 0p requeues 0
-  deficit 432 count 0 lastcount 0 ldelay 0us
-
-### t=11.065
-class fq_codel 10:295 parent 10: 
- (dropped 0, overlimits 0 requeues 0) 
- backlog 0b 0p requeues 0
-  deficit 708 count 0 lastcount 0 ldelay 0us
-
-### t=12.068
-class fq_codel 10:295 parent 10: 
- (dropped 0, overlimits 0 requeues 0) 
- backlog 0b 0p requeues 0
-  deficit 926 count 0 lastcount 0 ldelay 1us
-
-### t=13.086
-class fq_codel 10:13c parent 10: 
- (dropped 0, overlimits 0 requeues 0) 
- backlog 0b 0p requeues 0
-  deficit 1416 count 0 lastcount 0 ldelay 1us
-class fq_codel 10:295 parent 10: 
- (dropped 0, overlimits 0 requeues 0) 
- backlog 0b 0p requeues 0
-  deficit 570 count 0 lastcount 0 ldelay 0us
-class fq_codel 10:396 parent 10: 
- (dropped 0, overlimits 0 requeues 0) 
- backlog 0b 0p requeues 0
-  deficit 1440 count 0 lastcount 0 ldelay 0us
-
-### t=14.090
-class fq_codel 10:295 parent 10: 
+  deficit 1358 count 0 lastcount 0 ldelay 0us
+class fq_codel 10:3a2 parent 10: 
  (dropped 0, overlimits 0 requeues 0) 
  backlog 0b 0p requeues 0
   deficit 1448 count 0 lastcount 0 ldelay 1us
-class fq_codel 10:355 parent 10: 
- (dropped 0, overlimits 0 requeues 0) 
- backlog 0b 0p requeues 0
-  deficit 915 count 0 lastcount 0 ldelay 0us
 
-### t=15.095
-class fq_codel 10:c6 parent 10: 
+### t=18.428
+class fq_codel 10:15e parent 10: 
  (dropped 0, overlimits 0 requeues 0) 
  backlog 0b 0p requeues 0
-  deficit 914 count 0 lastcount 0 ldelay 0us
-class fq_codel 10:13c parent 10: 
+  deficit 1316 count 0 lastcount 0 ldelay 1us
+class fq_codel 10:2f7 parent 10: 
+ (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+  deficit 1250 count 0 lastcount 0 ldelay 0us
+
+### t=18.528
+class fq_codel 10:2e4 parent 10: 
+ (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+  deficit 1448 count 0 lastcount 0 ldelay 0us
+class fq_codel 10:2f7 parent 10: 
+ (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+  deficit 1358 count 0 lastcount 0 ldelay 1us
+
+### t=18.629
+class fq_codel 10:2e4 parent 10: 
+ (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+  deficit 1448 count 0 lastcount 0 ldelay 1us
+class fq_codel 10:2f7 parent 10: 
+ (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+  deficit 1202 count 0 lastcount 0 ldelay 1us
+
+### t=18.729
+class fq_codel 10:2f7 parent 10: 
+ (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+  deficit 1314 count 0 lastcount 0 ldelay 0us
+
+### t=18.830
+class fq_codel 10:1b7 parent 10: 
  (dropped 0, overlimits 0 requeues 0) 
  backlog 0b 0p requeues 0
   deficit 1416 count 0 lastcount 0 ldelay 1us
-class fq_codel 10:295 parent 10: 
+class fq_codel 10:2f7 parent 10: 
  (dropped 0, overlimits 0 requeues 0) 
  backlog 0b 0p requeues 0
-  deficit 1448 count 0 lastcount 0 ldelay 0us
+  deficit 856 count 0 lastcount 0 ldelay 1us
 
-### t=16.019
-class fq_codel 10:295 parent 10: 
+### t=18.931
+class fq_codel 10:2f7 parent 10: 
  (dropped 0, overlimits 0 requeues 0) 
  backlog 0b 0p requeues 0
-  deficit 796 count 0 lastcount 0 ldelay 1us
+  deficit 464 count 0 lastcount 0 ldelay 0us
 
-### t=17.032
-class fq_codel 10:295 parent 10: 
- (dropped 0, overlimits 0 requeues 0) 
- backlog 0b 0p requeues 0
-  deficit 986 count 0 lastcount 0 ldelay 0us
-
-### t=18.097
-class fq_codel 10:1d3 parent 10: 
- (dropped 0, overlimits 0 requeues 0) 
- backlog 0b 0p requeues 0
-  deficit 783 count 0 lastcount 0 ldelay 0us
-class fq_codel 10:295 parent 10: 
- (dropped 0, overlimits 0 requeues 0) 
- backlog 0b 0p requeues 0
-  deficit 1448 count 0 lastcount 0 ldelay 0us
-
-### t=28.580
-class fq_codel 10:1df parent 10: 
- (dropped 0, overlimits 0 requeues 0) 
- backlog 0b 0p requeues 0
-  deficit 1460 count 0 lastcount 0 ldelay 1us
-class fq_codel 10:3a7 parent 10: 
- (dropped 0, overlimits 0 requeues 0) 
- backlog 0b 0p requeues 0
-  deficit 1184 count 0 lastcount 0 ldelay 1us
-
-### t=28.680
-class fq_codel 10:54 parent 10: 
- (dropped 0, overlimits 0 requeues 0) 
- backlog 0b 0p requeues 0
-  deficit 519 count 0 lastcount 0 ldelay 1us
-class fq_codel 10:3a7 parent 10: 
- (dropped 0, overlimits 0 requeues 0) 
- backlog 0b 0p requeues 0
-  deficit 582 count 0 lastcount 0 ldelay 1us
-
-### t=28.781
-class fq_codel 10:54 parent 10: 
- (dropped 0, overlimits 0 requeues 0) 
- backlog 0b 0p requeues 0
-  deficit 519 count 0 lastcount 0 ldelay 1us
-class fq_codel 10:3a7 parent 10: 
- (dropped 0, overlimits 0 requeues 0) 
- backlog 0b 0p requeues 0
-  deficit 582 count 0 lastcount 0 ldelay 1us
-
-### t=28.882
-class fq_codel 10:54 parent 10: 
- (dropped 0, overlimits 0 requeues 0) 
- backlog 0b 0p requeues 0
-  deficit 519 count 0 lastcount 0 ldelay 1us
-class fq_codel 10:13c parent 10: 
+### t=19.031
+class fq_codel 10:1b7 parent 10: 
  (dropped 0, overlimits 0 requeues 0) 
  backlog 0b 0p requeues 0
   deficit 1416 count 0 lastcount 0 ldelay 0us
-class fq_codel 10:3a7 parent 10: 
+class fq_codel 10:2f7 parent 10: 
  (dropped 0, overlimits 0 requeues 0) 
  backlog 0b 0p requeues 0
-  deficit 582 count 0 lastcount 0 ldelay 1us
+  deficit 306 count 0 lastcount 0 ldelay 0us
 
-### t=28.988
-class fq_codel 10:54 parent 10: 
+### t=19.131
+class fq_codel 10:2f7 parent 10: 
  (dropped 0, overlimits 0 requeues 0) 
  backlog 0b 0p requeues 0
-  deficit 519 count 0 lastcount 0 ldelay 1us
-class fq_codel 10:13c parent 10: 
- (dropped 0, overlimits 0 requeues 0) 
- backlog 0b 0p requeues 0
-  deficit 1416 count 0 lastcount 0 ldelay 0us
-class fq_codel 10:3a7 parent 10: 
- (dropped 0, overlimits 0 requeues 0) 
- backlog 0b 0p requeues 0
-  deficit 582 count 0 lastcount 0 ldelay 1us
+  deficit 1338 count 0 lastcount 0 ldelay 1us
 
-### t=29.091
-class fq_codel 10:54 parent 10: 
+### t=20.036
+class fq_codel 10:2f7 parent 10: 
  (dropped 0, overlimits 0 requeues 0) 
  backlog 0b 0p requeues 0
-  deficit 519 count 0 lastcount 0 ldelay 1us
-class fq_codel 10:13c parent 10: 
+  deficit 458 count 0 lastcount 0 ldelay 1us
+
+### t=21.043
+class fq_codel 10:2f7 parent 10: 
+ (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+  deficit 992 count 0 lastcount 0 ldelay 0us
+
+### t=22.047
+class fq_codel 10:2f7 parent 10: 
+ (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+  deficit 512 count 0 lastcount 0 ldelay 1us
+
+### t=23.053
+class fq_codel 10:2f7 parent 10: 
+ (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+  deficit 1034 count 0 lastcount 0 ldelay 1us
+
+### t=24.059
+class fq_codel 10:265 parent 10: 
+ (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+  deficit 784 count 0 lastcount 0 ldelay 1us
+class fq_codel 10:2f7 parent 10: 
+ (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+  deficit 1460 count 0 lastcount 0 ldelay 0us
+class fq_codel 10:39a parent 10: 
+ (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+  deficit 1190 count 0 lastcount 0 ldelay 0us
+
+### t=25.066
+class fq_codel 10:1b7 parent 10: 
  (dropped 0, overlimits 0 requeues 0) 
  backlog 0b 0p requeues 0
   deficit 1318 count 0 lastcount 0 ldelay 0us
-class fq_codel 10:3a7 parent 10: 
+class fq_codel 10:3ea parent 10: 
  (dropped 0, overlimits 0 requeues 0) 
  backlog 0b 0p requeues 0
-  deficit 582 count 0 lastcount 0 ldelay 1us
+  deficit 48 count 0 lastcount 0 ldelay 0us
 
-### t=29.193
-class fq_codel 10:54 parent 10: 
+### t=26.071
+class fq_codel 10:1b7 parent 10: 
+ (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+  deficit 828 count 0 lastcount 0 ldelay 0us
+class fq_codel 10:313 parent 10: 
  (dropped 0, overlimits 0 requeues 0) 
  backlog 0b 0p requeues 0
   deficit 519 count 0 lastcount 0 ldelay 1us
-class fq_codel 10:13c parent 10: 
- (dropped 0, overlimits 0 requeues 0) 
- backlog 0b 0p requeues 0
-  deficit 1318 count 0 lastcount 0 ldelay 0us
-class fq_codel 10:3a7 parent 10: 
- (dropped 0, overlimits 0 requeues 0) 
- backlog 0b 0p requeues 0
-  deficit 582 count 0 lastcount 0 ldelay 1us
 
-### t=29.293
-class fq_codel 10:54 parent 10: 
+### t=27.081
+class fq_codel 10:119 parent 10: 
  (dropped 0, overlimits 0 requeues 0) 
  backlog 0b 0p requeues 0
-  deficit 519 count 0 lastcount 0 ldelay 1us
-class fq_codel 10:13c parent 10: 
+  deficit 156 count 0 lastcount 0 ldelay 0us
+class fq_codel 10:1b7 parent 10: 
  (dropped 0, overlimits 0 requeues 0) 
  backlog 0b 0p requeues 0
-  deficit 1220 count 0 lastcount 0 ldelay 0us
-class fq_codel 10:3a7 parent 10: 
- (dropped 0, overlimits 0 requeues 0) 
- backlog 0b 0p requeues 0
-  deficit 582 count 0 lastcount 0 ldelay 1us
+  deficit 1220 count 0 lastcount 0 ldelay 1us
 
-### t=29.396
-class fq_codel 10:54 parent 10: 
+### t=28.089
+class fq_codel 10:1b7 parent 10: 
  (dropped 0, overlimits 0 requeues 0) 
  backlog 0b 0p requeues 0
-  deficit 519 count 0 lastcount 0 ldelay 1us
-class fq_codel 10:13c parent 10: 
- (dropped 0, overlimits 0 requeues 0) 
- backlog 0b 0p requeues 0
-  deficit 1220 count 0 lastcount 0 ldelay 0us
-class fq_codel 10:3a7 parent 10: 
- (dropped 0, overlimits 0 requeues 0) 
- backlog 0b 0p requeues 0
-  deficit 582 count 0 lastcount 0 ldelay 1us
-
-### t=29.512
-class fq_codel 10:54 parent 10: 
- (dropped 0, overlimits 0 requeues 0) 
- backlog 0b 0p requeues 0
-  deficit 519 count 0 lastcount 0 ldelay 1us
-class fq_codel 10:13c parent 10: 
- (dropped 0, overlimits 0 requeues 0) 
- backlog 0b 0p requeues 0
-  deficit 1122 count 0 lastcount 0 ldelay 0us
-class fq_codel 10:3a7 parent 10: 
- (dropped 0, overlimits 0 requeues 0) 
- backlog 0b 0p requeues 0
-  deficit 582 count 0 lastcount 0 ldelay 1us
-
-### t=29.630
-class fq_codel 10:54 parent 10: 
- (dropped 0, overlimits 0 requeues 0) 
- backlog 0b 0p requeues 0
-  deficit 519 count 0 lastcount 0 ldelay 1us
-class fq_codel 10:13c parent 10: 
- (dropped 0, overlimits 0 requeues 0) 
- backlog 0b 0p requeues 0
-  deficit 1122 count 0 lastcount 0 ldelay 0us
-class fq_codel 10:3a7 parent 10: 
- (dropped 0, overlimits 0 requeues 0) 
- backlog 0b 0p requeues 0
-  deficit 582 count 0 lastcount 0 ldelay 1us
-
-### t=30.012
-class fq_codel 10:13c parent 10: 
- (dropped 0, overlimits 0 requeues 0) 
- backlog 0b 0p requeues 0
-  deficit 1416 count 0 lastcount 0 ldelay 0us
-class fq_codel 10:290 parent 10: 
- (dropped 0, overlimits 0 requeues 0) 
- backlog 0b 0p requeues 0
-  deficit 1100 count 0 lastcount 0 ldelay 1us
-
-### t=31.229
-class fq_codel 10:c1 parent 10: 
- (dropped 0, overlimits 0 requeues 0) 
- backlog 0b 0p requeues 0
-  deficit 1444 count 0 lastcount 0 ldelay 2us
-class fq_codel 10:117 parent 10: 
- (dropped 0, overlimits 0 requeues 0) 
- backlog 0b 0p requeues 0
-  deficit 441 count 0 lastcount 0 ldelay 1us
-class fq_codel 10:13c parent 10: 
- (dropped 0, overlimits 0 requeues 0) 
- backlog 0b 0p requeues 0
-  deficit 828 count 0 lastcount 0 ldelay 1us
-
-### t=32.101
-class fq_codel 10:d0 parent 10: 
- (dropped 0, overlimits 0 requeues 0) 
- backlog 0b 0p requeues 0
-  deficit 1472 count 0 lastcount 0 ldelay 1us
-class fq_codel 10:13c parent 10: 
- (dropped 0, overlimits 0 requeues 0) 
- backlog 0b 0p requeues 0
-  deficit 1318 count 0 lastcount 0 ldelay 1us
-
-### t=33.102
-class fq_codel 10:d0 parent 10: 
- (dropped 0, overlimits 0 requeues 0) 
- backlog 0b 0p requeues 0
-  deficit 1472 count 0 lastcount 0 ldelay 1us
-class fq_codel 10:ea parent 10: 
+  deficit 730 count 0 lastcount 0 ldelay 1us
+class fq_codel 10:35d parent 10: 
  (dropped 0, overlimits 0 requeues 0) 
  backlog 0b 0p requeues 0
   deficit 519 count 0 lastcount 0 ldelay 0us
-class fq_codel 10:13c parent 10: 
+
+### t=29.095
+class fq_codel 10:1b7 parent 10: 
+ (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+  deficit 1220 count 0 lastcount 0 ldelay 0us
+class fq_codel 10:2e5 parent 10: 
+ (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+  deficit 246 count 0 lastcount 0 ldelay 1us
+
+### t=30.000
+class fq_codel 10:168 parent 10: 
+ (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+  deficit 519 count 0 lastcount 0 ldelay 0us
+class fq_codel 10:1b7 parent 10: 
  (dropped 0, overlimits 0 requeues 0) 
  backlog 0b 0p requeues 0
   deficit 828 count 0 lastcount 0 ldelay 0us
 
-### t=34.157
-class fq_codel 10:13c parent 10: 
+### t=31.004
+class fq_codel 10:1b7 parent 10: 
  (dropped 0, overlimits 0 requeues 0) 
  backlog 0b 0p requeues 0
-  deficit 1318 count 0 lastcount 0 ldelay 0us
-class fq_codel 10:166 parent 10: 
- (dropped 0, overlimits 0 requeues 0) 
- backlog 0b 0p requeues 0
-  deficit 210 count 0 lastcount 0 ldelay 1us
+  deficit 1220 count 0 lastcount 0 ldelay 0us
 
-### t=35.081
-class fq_codel 10:13c parent 10: 
- (dropped 0, overlimits 0 requeues 0) 
- backlog 0b 0p requeues 0
-  deficit 1416 count 0 lastcount 0 ldelay 0us
-class fq_codel 10:1c6 parent 10: 
+### t=32.007
+class fq_codel 10:10a parent 10: 
  (dropped 0, overlimits 0 requeues 0) 
  backlog 0b 0p requeues 0
   deficit 519 count 0 lastcount 0 ldelay 1us
+class fq_codel 10:1b7 parent 10: 
+ (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+  deficit 730 count 0 lastcount 0 ldelay 1us
 
-### t=36.003
-class fq_codel 10:13c parent 10: 
+### t=33.011
+class fq_codel 10:136 parent 10: 
+ (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+  deficit 510 count 0 lastcount 0 ldelay 0us
+class fq_codel 10:1b7 parent 10: 
  (dropped 0, overlimits 0 requeues 0) 
  backlog 0b 0p requeues 0
   deficit 1318 count 0 lastcount 0 ldelay 0us
-class fq_codel 10:3fe parent 10: 
- (dropped 0, overlimits 0 requeues 0) 
- backlog 0b 0p requeues 0
-  deficit 1100 count 0 lastcount 0 ldelay 1us
 
-### t=37.030
-class fq_codel 10:13c parent 10: 
+### t=34.019
+class fq_codel 10:1b7 parent 10: 
  (dropped 0, overlimits 0 requeues 0) 
  backlog 0b 0p requeues 0
-  deficit 828 count 0 lastcount 0 ldelay 0us
-class fq_codel 10:2a4 parent 10: 
+  deficit 828 count 0 lastcount 0 ldelay 1us
+class fq_codel 10:3b6 parent 10: 
  (dropped 0, overlimits 0 requeues 0) 
  backlog 0b 0p requeues 0
-  deficit 453 count 0 lastcount 0 ldelay 0us
+  deficit 441 count 0 lastcount 0 ldelay 0us
 
-### t=38.007
-class fq_codel 10:13c parent 10: 
+### t=35.022
+class fq_codel 10:1b7 parent 10: 
  (dropped 0, overlimits 0 requeues 0) 
  backlog 0b 0p requeues 0
-  deficit 1416 count 0 lastcount 0 ldelay 1us
-class fq_codel 10:19b parent 10: 
+  deficit 1318 count 0 lastcount 0 ldelay 1us
+class fq_codel 10:2da parent 10: 
+ (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+  deficit 114 count 0 lastcount 0 ldelay 0us
+
+### t=36.026
+class fq_codel 10:1b7 parent 10: 
+ (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+  deficit 828 count 0 lastcount 0 ldelay 1us
+class fq_codel 10:1fa parent 10: 
+ (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+  deficit 519 count 0 lastcount 0 ldelay 0us
+class fq_codel 10:3e6 parent 10: 
+ (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+  deficit 1444 count 0 lastcount 0 ldelay 2us
+
+### t=37.031
+class fq_codel 10:1b7 parent 10: 
+ (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+  deficit 1220 count 0 lastcount 0 ldelay 1us
+class fq_codel 10:256 parent 10: 
  (dropped 0, overlimits 0 requeues 0) 
  backlog 0b 0p requeues 0
   deficit 180 count 0 lastcount 0 ldelay 1us
 
-### t=39.032
-class fq_codel 10:13c parent 10: 
+### t=38.036
+class fq_codel 10:1b7 parent 10: 
  (dropped 0, overlimits 0 requeues 0) 
  backlog 0b 0p requeues 0
-  deficit 926 count 0 lastcount 0 ldelay 0us
-class fq_codel 10:19b parent 10: 
+  deficit 730 count 0 lastcount 0 ldelay 1us
+class fq_codel 10:312 parent 10: 
  (dropped 0, overlimits 0 requeues 0) 
  backlog 0b 0p requeues 0
-  deficit 180 count 0 lastcount 0 ldelay 1us
+  deficit 519 count 0 lastcount 0 ldelay 0us
 
-### t=40.099
-class fq_codel 10:13c parent 10: 
+### t=39.040
+class fq_codel 10:1b7 parent 10: 
  (dropped 0, overlimits 0 requeues 0) 
  backlog 0b 0p requeues 0
-  deficit 436 count 0 lastcount 0 ldelay 1us
-class fq_codel 10:19b parent 10: 
+  deficit 338 count 0 lastcount 0 ldelay 1us
+class fq_codel 10:312 parent 10: 
  (dropped 0, overlimits 0 requeues 0) 
  backlog 0b 0p requeues 0
-  deficit 180 count 0 lastcount 0 ldelay 1us
+  deficit 519 count 0 lastcount 0 ldelay 0us
+
+### t=40.042
+class fq_codel 10:1b7 parent 10: 
+ (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+  deficit 1362 count 0 lastcount 0 ldelay 0us
 
