@@ -1,0 +1,72 @@
+#!/bin/bash
+# Moves the trials to rerun (VM froze during the transfer, or E4 hLocal) out of data/run2.
+# run_batch.py then reruns exactly the missing folders. Old copies are kept in data/run2_frozen/.
+cd "$(dirname "$0")/.." || exit 1
+mkdir -p data/run2_frozen
+n=0
+while read -r t; do
+  [ -z "$t" ] && continue
+  if [ -d "data/run2/$t" ]; then mv "data/run2/$t" data/run2_frozen/ && n=$((n+1)); fi
+done <<'LIST'
+codel_L100_both_cont_hDst_f10-100_r3
+codel_L100_both_cont_hDst_f10-100_r4
+codel_L100_down_100M_hDst_f10-100_r2
+codel_L100_down_100M_hDst_f10-100_r5
+codel_L100_down_10M_hDst_f10-100_r1
+codel_L100_down_1M_hDst_f10-100_r1
+codel_L100_down_1M_hDst_f10-100_r2
+codel_L100_down_1M_hDst_f10-100_r3
+codel_L500_down_cont_hLocal_f10-100_r1
+codel_L500_down_cont_hLocal_f10-100_r2
+codel_L500_down_cont_hLocal_f10-100_r3
+codel_L500_down_cont_hLocal_f10-100_r4
+codel_L500_down_cont_hLocal_f10-100_r5
+fifo_L100_down_100M_hDst_f10-100_r1
+fifo_L100_down_100M_hDst_f10-100_r3
+fifo_L100_down_100M_hDst_f10-100_r4
+fifo_L100_down_100M_hDst_f10-100_r5
+fifo_L100_down_10M_hDst_f10-100_r1
+fifo_L100_down_10M_hDst_f10-100_r3
+fifo_L100_down_10M_hDst_f10-100_r4
+fifo_L100_down_10M_hDst_f10-100_r5
+fifo_L100_down_1M_hDst_f10-100_r1
+fifo_L100_down_1M_hDst_f10-100_r3
+fifo_L100_down_1M_hDst_f10-100_r4
+fifo_L100_down_cont_hDst_f10000_r5
+fifo_L100_down_cont_hDst_f1000_r5
+fifo_L20_down_cont_hDst_f10-100_r1
+fifo_L500_down_cont_hDst_f10-100_R5_r1
+fifo_L500_down_cont_hDst_f10-100_R5_r3
+fifo_L500_down_cont_hDst_f10-100_R5_r4
+fifo_L500_down_cont_hDst_f10-100_R5_r5
+fifo_L500_down_cont_hDst_f10000_r2
+fifo_L500_down_cont_hDst_f10000_r3
+fifo_L500_down_cont_hDst_f10000_r5
+fifo_L500_down_cont_hLocal_f10-100_r1
+fifo_L500_down_cont_hLocal_f10-100_r2
+fifo_L500_down_cont_hLocal_f10-100_r3
+fifo_L500_down_cont_hLocal_f10-100_r4
+fifo_L500_down_cont_hLocal_f10-100_r5
+fifo_L500_down_cont_hSink_f10-100_r5
+fifo_L50_down_cont_hDst_f10-100_r4
+fq_codel_L100_both_cont_hDst_f10-100_r3
+fq_codel_L100_down_100M_hDst_f10-100_r1
+fq_codel_L100_down_100M_hDst_f10-100_r2
+fq_codel_L100_down_100M_hDst_f10-100_r4
+fq_codel_L100_down_100M_hDst_f10-100_r5
+fq_codel_L100_down_10M_hDst_f10-100_r1
+fq_codel_L100_down_10M_hDst_f10-100_r3
+fq_codel_L100_down_10M_hDst_f10-100_r4
+fq_codel_L100_down_10M_hDst_f10-100_r5
+fq_codel_L100_down_1M_hDst_f10-100_r3
+fq_codel_L100_down_1M_hDst_f10-100_r5
+fq_codel_L100_down_cont_hDst_f1000_r1
+fq_codel_L100_down_cont_hDst_f1000_r2
+fq_codel_L200_down_cont_hDst_f10-100_r4
+fq_codel_L500_down_cont_hLocal_f10-100_r1
+fq_codel_L500_down_cont_hLocal_f10-100_r2
+fq_codel_L500_down_cont_hLocal_f10-100_r3
+fq_codel_L500_down_cont_hLocal_f10-100_r4
+fq_codel_L500_down_cont_hLocal_f10-100_r5
+LIST
+echo "moved $n trials to data/run2_frozen/"

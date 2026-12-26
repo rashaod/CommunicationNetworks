@@ -1,6 +1,6 @@
 import argparse, os, sys, time
 sys.path.insert(0, ".")
-from network import (build_net, disable_offloads, set_bottleneck,
+from network import (build_net, disable_offloads, set_bottleneck, set_queue,
                      qdisc_stats, start_monitors, stop_monitors, IP)
 from short_flows import start_server, run_client
 
@@ -35,6 +35,11 @@ net.start()
 try:
     disable_offloads(net)
     save("tc_before.txt", set_bottleneck(net, args.qdisc, args.limit, args.rate))
+    if args.dest == "hLocal":
+        # E4 control: cap the hBulk -> hLocal transfer at the same speed as the bottleneck.
+        # Unshaped it ran at ~4 Gbps and overloaded the VM's CPU (every trial froze).
+        # This link is not the r1-r2 bottleneck, so the ping still does not share a queue with it.
+        set_queue(net["r1"], "fifo", 1000, "r1-eth3", args.rate)
     hBulk, hProbe, hDst = net["hBulk"], net["hProbe"], net["hDst"]
     dest = net[args.dest]
 
